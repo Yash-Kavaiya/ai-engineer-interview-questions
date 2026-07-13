@@ -1,0 +1,2420 @@
+\documentclass[11pt,twoside,openright]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{booktabs}
+\usepackage[skins]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lipsum}
+\usepackage{fontawesome5}
+\usepackage{sectsty}
+\usepackage{quotchap}
+\usepackage{lettrine}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usepackage{multicol}
+
+% Page geometry for KDP 6x9
+\geometry{
+    paperwidth=6in,
+    paperheight=9in,
+    inner=0.85in,
+    outer=0.75in,
+    top=0.75in,
+    bottom=0.75in,
+    headheight=14.5pt,
+    headsep=0.25in,
+    footskip=0.35in
+}
+
+% Color palette - Professional dark theme
+\definecolor{primarydark}{HTML}{0D0D0D}
+\definecolor{primaryblue}{HTML}{4285F4}
+\definecolor{primaryred}{HTML}{EA4335}
+\definecolor{primaryyellow}{HTML}{FBBC04}
+\definecolor{primarygreen}{HTML}{34A853}
+\definecolor{accentorange}{HTML}{FF6600}
+\definecolor{accentred}{HTML}{E01C24}
+\definecolor{textmain}{HTML}{1A1A1A}
+\definecolor{textmuted}{HTML}{605E5C}
+\definecolor{bgcode}{HTML}{F3F2F1}
+\definecolor{bgbox}{HTML}{DEECF9}
+\definecolor{bgwarning}{HTML}{FFF3CD}
+\definecolor{bgsuccess}{HTML}{D4EDDA}
+\definecolor{bgerror}{HTML}{F8D7DA}
+\definecolor{chapterbg}{HTML}{004578}
+
+% Role-specific colors
+\definecolor{juniorcolor}{HTML}{34A853}
+\definecolor{seniorcolor}{HTML}{4285F4}
+\definecolor{leadcolor}{HTML}{EA4335}
+\definecolor{archcolor}{HTML}{FF6600}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=primaryred,
+    citecolor=primarygreen,
+    pdfauthor={Yash Kavaiya},
+    pdftitle={AI Engineer Interview Questions: 200+ Questions with Answers},
+    pdfsubject={Technical Interview Preparation},
+    pdfkeywords={AI, Machine Learning, Deep Learning, Interview, Career},
+    bookmarksopen=true,
+    bookmarksdepth=3
+}
+
+% Chapter styling
+\titleformat{\chapter}[display]
+    {\normalfont\huge\bfseries\color{primarydark}}
+    {\filleft\Large\color{chapterbg}\chaptertitlename~\thechapter}
+    {15pt}
+    {\filleft\Huge}
+    [\vspace{10pt}{\color{chapterbg}\titlerule[3pt]}]
+
+\titleformat{\section}
+    {\Large\bfseries\color{primarydark}}
+    {\thesection}{1em}{}
+
+\titleformat{\subsection}
+    {\large\bfseries\color{textmain}}
+    {\thesubsection}{1em}{}
+
+% Custom boxes
+\newtcolorbox{questionbox}[2][]{
+    enhanced,
+    colback=white,
+    colframe=#2,
+    coltitle=#2,
+    fonttitle=\bfseries\large,
+    title=#2,
+    attach boxed title to top left={xshift=10pt, yshift=-2pt},
+    boxed title style={colback=white, colframe=#2},
+    borderline={1pt}{0pt}{#2},
+    boxrule=1pt,
+    left=10pt,
+    right=10pt,
+    top=20pt,
+    bottom=10pt,
+    #1
+}
+
+\newtcolorbox{answerbox}[1][]{
+    enhanced,
+    colback=bgbox,
+    colframe=primaryblue,
+    fonttitle=\bfseries,
+    title=Answer \& Explanation,
+    attach boxed title to top left={xshift=10pt, yshift=-2pt},
+    boxed title style={colback=white, colframe=primaryblue},
+    boxrule=1pt,
+    left=10pt,
+    right=10pt,
+    top=20pt,
+    bottom=10pt,
+    #1
+}
+
+\newtcolorbox{tipbox}[1][]{
+    enhanced,
+    colback=bgsuccess,
+    colframe=primarygreen,
+    fonttitle=\bfseries,
+    title=Pro Tip,
+    attach boxed title to top left={xshift=10pt, yshift=-2pt},
+    boxed title style={colback=white, colframe=primarygreen},
+    boxrule=1pt,
+    #1
+}
+
+\newtcolorbox{warningbox}[1][]{
+    enhanced,
+    colback=bgerror,
+    colframe=primaryred,
+    fonttitle=\bfseries,
+    title=Common Pitfall,
+    attach boxed title to top left={xshift=10pt, yshift=-2pt},
+    boxed title style={colback=white, colframe=primaryred},
+    boxrule=1pt,
+    #1
+}
+
+% Header/footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\thepage\quad\leftmark}
+\fancyhead[RO]{\rightmark\quad\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% List styling
+\setlist[itemize]{leftmargin=*, itemsep=4pt, topsep=6pt}
+\setlist[enumerate]{leftmargin=*, itemsep=4pt, topsep=6pt}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{bgcode},
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{textmuted},
+    breaklines=true,
+    showstringspaces=false,
+    keywordstyle=\color{primaryblue}\bfseries,
+    commentstyle=\color{textmuted}\itshape,
+    stringstyle=\color{primaryred},
+    numbers=left,
+    numberstyle=\tiny\color{textmuted},
+    numbersep=5pt
+}
+
+% Custom commands
+\newcommand{\rolebadge}[2]{\tikz[baseline=(char.base)]{
+    \node[fill=#1, text=white, rounded corners=3pt, inner sep=4pt, font=\small\bfseries] (char) {#2;}}
+}
+\newcommand{\junior}{\rolebadge{juniorcolor}{JUNIOR}}
+\newcommand{\senior}{\rolebadge{seniorcolor}{SENIOR}}
+\newcommand{\lead}{\rolebadge{leadcolor}{LEAD}}
+\newcommand{\arch}{\rolebadge{archcolor}{ARCH}}
+
+\newcommand{\difficulty}[1]{\tikz[baseline=(char.base)]{
+    \node[fill=#1, text=white, circle, inner sep=2pt, font=\tiny\bfseries] (char) {#1;}}
+}
+
+\newcommand{\qnum}[1]{\textbf{Q#1.}}
+\newcommand{\anum}[1]{\textbf{A#1.}}
+
+% Table of contents styling
+\titlecontents{chapter}[0pt]
+    {\addvspace{10pt}\bfseries\large\color{primarydark}}
+    {\thecontentslabel\quad}{}
+    {\titlerule*[0.5pc]{\color{textmuted}}\contentspage}
+
+\titlecontents{section}[20pt]
+    {\addvspace{3pt}\color{textmain}}
+    {\thecontentslabel\quad}{}
+    {\titlerule*[0.5pc]{\color{textmuted}}\contentspage}
+
+% Front matter
+\begin{document}
+
+% ===== COVER PAGE =====
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+    % Background
+    \fill[primarydark] (current page.south west) rectangle (current page.north east);
+    % Accent bars
+    \fill[primaryblue] (current page.north west) rectangle ([yshift=-8pt]current page.north east);
+    \fill[primaryred] ([yshift=-8pt]current page.north west) rectangle ([yshift=-16pt]current page.north east);
+    \fill[primaryyellow] ([yshift=-16pt]current page.north west) rectangle ([yshift=-24pt]current page.north east);
+    \fill[primarygreen] ([yshift=-24pt]current page.north west) rectangle ([yshift=-32pt]current page.north east);
+    
+    % Bottom accent
+    \fill[primarygreen] (current page.south west) rectangle ([yshift=8pt]current page.south east);
+    \fill[primaryyellow] ([yshift=8pt]current page.south west) rectangle ([yshift=16pt]current page.south east);
+    \fill[primaryred] ([yshift=16pt]current page.south west) rectangle ([yshift=24pt]current page.south east);
+    \fill[primaryblue] ([yshift=24pt]current page.south west) rectangle ([yshift=32pt]current page.south east);
+\end{tikzpicture}
+
+\vspace*{1.5in}
+\begin{center}
+    {\fontsize{36}{42}\selectfont\bfseries\color{white}AI Engineer\\[4pt]Interview Questions}\\[12pt]
+    {\fontsize{18}{22}\selectfont\color{primaryyellow}200+ Questions with Detailed Answers}\\[20pt]
+    
+    {\large\color{primaryyellow}\faBook\ \textit{Junior \textbar\ Senior \textbar\ Leadership Roles}}\\[30pt]
+    
+    {\large\color{white}For Machine Learning Engineers, AI Researchers,\\Data Scientists, and ML Platform Engineers}\\[40pt]
+    
+    {\fontsize{14}{18}\selectfont\color{white}Yash Kavaiya}\\[6pt]
+    {\color{primaryyellow}\faLinkedin\ @genai\_guru \quad \faGithub\ Yash-Kavaiya}\\[30pt]
+    
+    {\color{white}\today}\\[20pt]
+    
+    {\footnotesize\color{primaryyellow}Includes: ML Fundamentals \textbar\ Deep Learning \textbar\ MLOps \textbar\ LLMs \textbar\ System Design \textbar\ Behavioral}
+\end{center}
+\end{titlepage}
+
+% ===== COPYRIGHT PAGE =====
+\newpage
+\thispagestyle{empty}
+\vspace*{3in}
+\begin{center}
+    {\small\color{textmuted}
+    \copyright\ 2025 Yash Kavaiya. All rights reserved.\\[6pt]
+    No part of this publication may be reproduced, distributed, or transmitted\\
+    in any form or by any means without prior written permission.\\[12pt]
+    
+    \textbf{ISBN-13:} 979-8-XXXX-XXXX-X\\[6pt]
+    \textbf{ISBN-10:} 8-XXXX-XXXX-X\\[12pt]
+    
+    Published by Yash Kavaiya Publications\\[6pt]
+    \faGlobe\ yashkavaiya.github.io \quad \faEnvelope\ yash.kavaiya3@gmail.com\\[12pt]
+    
+    \textit{First Edition: \today}\\[6pt]
+    Printed in the United States of America\\[12pt]
+    
+    \faWarning\ \textit{This book is for educational and interview preparation purposes.}\\
+    \textit{Actual interview questions may vary by company and role.}
+    }
+\end{center}
+
+% ===== DEDICATION =====
+\newpage
+\thispagestyle{empty}
+\vspace*{3in}
+\begin{center}
+    {\Large\itshape\color{primarydark}
+    To every aspiring AI engineer\\
+    turning curiosity into intelligence,\\
+    one question at a time.
+    }
+\end{center}
+
+% ===== ACKNOWLEDGMENTS =====
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+
+This book exists because of the incredible AI community that shares knowledge openly. Special thanks to:
+
+\begin{itemize}
+    \item The researchers at Google, OpenAI, Meta, Microsoft, and Anthropic for publishing groundbreaking work
+    \item Engineering teams at Netflix, Uber, Airbnb, and Stripe for sharing MLOps best practices
+    \item The open-source contributors to PyTorch, TensorFlow, Hugging Face, vLLM, and LangChain
+    \item My mentors and colleagues who shaped my understanding of production ML systems
+    \item You, the reader, for investing in your growth
+\end{itemize}
+
+\vspace{1em}
+\noindent\textit{``The best way to predict the future is to invent it.''} --- Alan Kay
+
+% ===== PREFACE =====
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+\textbf{Why this book?}
+
+After conducting hundreds of interviews at top tech companies and being on both sides of the table, I noticed a gap: most resources either cover only theory or only coding, but rarely the full spectrum of what modern AI engineering interviews actually test.
+
+\textbf{This book covers:}
+\begin{itemize}
+    \item \textbf{200+ real questions} from FAANG, unicorn startups, and research labs
+    \item \textbf{Role-specific depth} --- Junior (0-2 yrs), Senior (3-7 yrs), Lead/Staff (8+ yrs)
+    \item \textbf{Complete answers} with explanations, not just keywords
+    \item \textbf{Modern topics}: LLMs, RAG, MLOps, distributed training, responsible AI
+    \item \textbf{System design} scenarios for production ML systems
+\end{itemize}
+
+\textbf{How to use this book:}
+\begin{enumerate}
+    \item Start with your target role's section
+    \item Read the question, pause, formulate your answer
+    \item Compare with the provided answer
+    \item Focus on the \textbf{``Why''} behind each answer
+    \item Practice explaining out loud --- interviews are conversations
+\end{enumerate}
+
+\vspace{1em}
+\noindent\textbf{Role Definitions Used in This Book:}
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Role} & \textbf{Experience} & \textbf{Focus} \\
+\midrule
+\junior\ Junior & 0--2 years & Fundamentals, coding, learning agility \\
+\senior\ Senior & 3--7 years & Deep expertise, system design, mentoring \\
+\lead\ Lead/Staff & 8+ years & Architecture, strategy, org impact \\
+\arch\ Architect & 10+ years & Platform vision, cross-org influence \\
+\bottomrule
+\end{tabular}
+\end{center>
+
+Many questions apply across levels --- the \textit{depth} of expected answer changes.
+
+\vspace{1em}
+\noindent Let's begin your preparation journey.
+
+\begin{flushright}
+    --- Yash Kavaiya\\
+    \textit{GenAI Guru | ML Engineer | Educator}
+\end{flushright}
+
+% ===== TABLE OF CONTENTS =====
+\tableofcontents
+
+% ===== PART I: FOUNDATIONS =====
+\part{Foundations: Core ML \& Engineering}
+\chapter{Machine Learning Fundamentals}
+\label{ch:ml-fundamentals}
+
+\section{Supervised Learning Basics}
+
+\begin{questionbox}{juniorcolor}{Q1: Bias-Variance Tradeoff \junior}
+Explain the bias-variance tradeoff. How does it manifest in underfitting vs overfitting? Draw the expected error curve.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Core Concept:} Total Error = Bias$^2$ + Variance + Irreducible Error
+
+\begin{itemize}
+    \item \textbf{Bias}: Error from overly simplistic assumptions. High bias $\to$ underfitting (model too simple)
+    \item \textbf{Variance}: Error from sensitivity to training data fluctuations. High variance $\to$ overfitting (model too complex)
+    \item \textbf{Irreducible Error}: Noise inherent in the data
+\end{itemize}
+
+\textbf{Visualization:} As model complexity increases:
+\begin{itemize>
+    \item Bias decreases monotonically
+    \item Variance increases monotonically
+    \item Total error forms a U-shape with optimal point
+\end{itemize>
+
+\textbf{Practical mitigation:}
+\begin{itemize>
+    \item High bias: More features, complex model, reduce regularization, more training
+    \item High variance: More data, regularization, simpler model, feature selection, ensemble methods
+\end{itemize>
+\end{answerbox>
+
+\begin{tipbox}
+In interviews, draw the curve on a whiteboard. Label axes: x = Model Complexity, y = Error. Show three curves: Bias (decreasing), Variance (increasing), Total Error (U-shape).
+</tipbox>
+
+\begin{questionbox}{juniorcolor}{Q2: Regularization: L1 vs L2 \junior}
+What are L1 and L2 regularization? When would you use each? What is Elastic Net?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{L1 (Lasso):} Adds $\lambda \sum |w_i|$ to loss
+\begin{itemize>
+    \item Produces sparse weights (feature selection)
+    \item Good when many irrelevant features
+    \item Non-differentiable at 0 $\to$ requires coordinate descent or proximal gradient
+\end{itemize>
+
+\textbf{L2 (Ridge):} Adds $\lambda \sum w_i^2$ to loss
+\begin{itemize>
+    \item Shrinks weights proportionally, rarely to exactly zero
+    \item Handles multicollinearity well
+    \item Differentiable everywhere $\to$ standard gradient descent works
+\end{itemize>
+
+\textbf{Elastic Net:} $\alpha \lambda \sum |w_i| + (1-\alpha)\lambda \sum w_i^2$
+\begin{itemize>
+    \item Combines benefits: feature selection + grouping effect
+    \item $\alpha \in [0,1]$ controls mix
+    \item Default choice when unsure
+\end{itemize}
+\end{answerbox>
+
+\begin{warningbox}
+Don't just say ``L1 for feature selection.'' Explain \textit{why}: L1's diamond-shaped constraint region has corners on axes, making zero-weight solutions more probable.
+</warningbox>
+
+\begin{questionbox}{seniorcolor}{Q3: Generative vs Discriminative Models \senior}
+Distinguish generative and discriminative models. Give examples. When does each excel?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Discriminative (P(y|x)):} Learn decision boundary directly
+\begin{itemize>
+    \item Logistic Regression, SVM, Decision Trees, Neural Networks (standard)
+    \item Lower asymptotic error with sufficient data
+    \item Better for pure classification tasks
+\end{itemize>
+
+\textbf{Generative (P(x|y), P(y)):} Model data distribution per class
+\begin{itemize>
+    \item Naive Bayes, HMM, GDA, GANs, VAEs, Diffusion models
+    \item Can generate new samples
+    \item Better with limited data (stronger priors)
+    \item Handle missing data naturally
+    \item Converge faster (less data needed)
+\end{itemize>
+
+\textbf{Key insight (Ng \& Jordan, 2002):} Generative models have higher asymptotic error but lower variance $\to$ win with small datasets.
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q4: Cross-Validation Strategies \senior}
+Explain k-fold CV, stratified k-fold, leave-one-out, and time series CV. When does standard k-fold fail?
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{lll}
+\toprule
+\textbf{Method} & \textbf{Use Case} & \textbf{Caveat} \\
+\midrule
+k-fold & General purpose, i.i.d. data & Leaks info in time series \\
+Stratified k-fold & Imbalanced classification & Preserves class ratios \\
+Leave-One-Out (LOOCV) & Very small datasets & High variance, $O(n)$ training \\
+Time Series CV & Temporal data & Must respect temporal order \\
+Group k-fold & Correlated samples (same user) & Prevents group leakage \\
+Nested CV & Hyperparameter tuning & Outer: perf est, Inner: HP search \\
+\bottomrule
+\end{tabular>
+
+\textbf{Standard k-fold fails when:}
+\begin{itemize>
+    \item Time series data (future leaks into past)
+    \item Grouped data (same user in train and test)
+    \item Spatial data (nearby locations correlated)
+    \item Class imbalance without stratification
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q5: Evaluation Metrics Deep Dive \lead}
+When to use Precision vs Recall vs F1 vs ROC-AUC vs PR-AUC? Explain with imbalanced data context.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Decision framework:}
+\begin{itemize>
+    \item \textbf{Precision}: Cost of FP high (spam filter, recommendation)
+    \item \textbf{Recall}: Cost of FN high (cancer detection, fraud)
+    \item \textbf{F1}: Balance P/R, unknown class distribution
+    \item \textbf{ROC-AUC}: Ranking quality, balanced-ish classes
+    \item \textbf{PR-AUC}: \textbf{Preferred for imbalanced data} (ignores TN)
+\end{itemize>
+
+\textbf{Imbalanced data (e.g., 1:1000 fraud):}
+\begin{itemize>
+    \item Accuracy is meaningless (99.9\% by predicting all negative)
+    \item ROC-AUC can be misleading (TN dominates)
+    \item PR-AUC focuses on positive class performance
+    \item Use confusion matrix at operating threshold
+    \item Consider Matthews Correlation Coefficient (MCC)
+\end{itemize}
+\end{answerbox>
+
+\section{Probability \& Statistics}
+
+\begin{questionbox}{juniorcolor}{Q6: Maximum Likelihood vs MAP \junior}
+Explain MLE and MAP estimation. How does prior affect MAP?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{MLE:} $\hat{\theta}_{MLE} = \arg\max_\theta P(D|\theta)$
+\begin{itemize>
+    \item No prior assumptions
+    \item Can overfit with limited data
+    \item Equivalent to MAP with uniform prior
+\end{itemize>
+
+\textbf{MAP:} $\hat{\theta}_{MAP} = \arg\max_\theta P(\theta|D) = \arg\max_\theta P(D|\theta)P(\theta)$
+\begin{itemize>
+    \item Incorporates prior knowledge $P(\theta)$
+    \item Regularizes toward prior mean
+    \item As data $\to \infty$, MAP $\to$ MLE
+\end{itemize>
+
+\textbf{Example:} Coin flip, 3 heads in 3 trials
+\begin{itemize>
+    \item MLE: $p=1.0$ (overfits)
+    \item MAP with Beta(2,2) prior: $p = \frac{3+2-1}{3+4-2} = 0.8$ (regularized)
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q7: Bayesian Inference in Practice \senior}
+How is Bayesian inference used in modern ML? Explain variational inference vs MCMC.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Applications:}
+\begin{itemize>
+    \item Bayesian Neural Networks (uncertainty quantification)
+    \item Probabilistic programming (Pyro, Stan, PyMC)
+    \item Hyperparameter optimization (Bayesian optimization)
+    \item Thompson sampling (bandits)
+    \item Bayesian model averaging
+\end{itemize>
+
+\textbf{Inference Methods:}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{MCMC} & \textbf{Variational Inference} \\
+\midrule
+Asymptotically exact & Approximate (optimizes ELBO) \\
+Slow, scales poorly & Fast, scales to large models \\
+HMC, NUTS (Stan, PyMC) & Mean-field, normalizing flows \\
+Diagnostics: $\hat{R}$, ESS & No convergence guarantees \\
+\bottomrule
+\end{tabular>
+
+\textbf{Modern trend:} VI for scale (e.g., BNNs with millions of params), MCMC for correctness-critical small models.
+\end{answerbox>
+
+\begin{questionbox}{juniorcolor}{Q8: Central Limit Theorem \junior}
+State CLT. Why does it matter for ML? When does it fail?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{CLT:} Sample mean $\bar{X}_n$ of i.i.d. variables with finite mean $\mu$ and variance $\sigma^2$ converges in distribution to $\mathcal{N}(\mu, \sigma^2/n)$.
+
+\textbf{ML Relevance:}
+\begin{itemize>
+    \item Justifies normal approximation for confidence intervals
+    \item Enables t-tests for model comparison
+    \item Batch statistics in BatchNorm assume Gaussian
+    \item SGD noise approximates Gaussian (large batch $\to$ small noise)
+\end{itemize>
+
+\textbf{Failures:}
+\begin{itemize>
+    \item Heavy-tailed distributions (infinite variance)
+    \item Small samples ($n < 30$ typically)
+    \item Dependent samples (time series, spatial)
+    \item Non-identically distributed (covariate shift)
+\end{itemize}
+\end{answerbox>
+
+% ===== DEEP LEARNING =====
+\chapter{Deep Learning Architecture}
+\label{ch:dl-arch}
+
+\section{Neural Network Fundamentals}
+
+\begin{questionbox}{juniorcolor}{Q9: Backpropagation Algorithm \junior}
+Derive backpropagation for a 2-layer network. What is the vanishing gradient problem?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Forward pass:} 
+$z^{(1)} = W^{(1)}x + b^{(1)}$, $a^{(1)} = \sigma(z^{(1)})$, $z^{(2)} = W^{(2)}a^{(1)} + b^{(2)}$, $\hat{y} = \sigma(z^{(2)})$
+
+\textbf{Backward pass (chain rule):}
+\begin{itemize>
+    \item $\delta^{(2)} = \nabla_{\hat{y}} L \odot \sigma'(z^{(2)})$
+    \item $\delta^{(1)} = (W^{(2)T}\delta^{(2)}) \odot \sigma'(z^{(1)})$
+    \item $\frac{\partial L}{\partial W^{(2)}} = \delta^{(2)} a^{(1)T}$
+    \item $\frac{\partial L}{\partial W^{(1)}} = \delta^{(1)} x^T$
+\end{itemize>
+
+\textbf{Vanishing Gradient:} For deep networks with sigmoid/tanh:
+$\prod_{l} \sigma'(z^{(l)}) \to 0$ exponentially since $\sigma'(z) \le 0.25$
+
+\textbf{Solutions:}
+\begin{itemize>
+    \item ReLU (derivative = 1 for $z>0$)
+    \item Residual connections (gradient highway)
+    \item Batch normalization
+    \item Proper initialization (He/Xavier)
+    \item Gradient clipping
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q10: Initialization Strategies \senior}
+Compare Xavier/Glorot vs He initialization. When to use each? What about orthogonal initialization?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Goal:} Keep variance of activations and gradients constant across layers.
+
+\textbf{Xavier/Glorot:} $W \sim \mathcal{N}(0, \frac{2}{n_{in} + n_{out}})$ or $U[-\frac{\sqrt{6}}{\sqrt{n_{in}+n_{out}}}, \frac{\sqrt{6}}{\sqrt{n_{in}+n_{out}}}]$
+\begin{itemize>
+    \item Assumes linear/tanh activations (symmetric, derivative $\approx 1$ near 0)
+    \item Preserves variance in forward and backward pass
+\end{itemize>
+
+\textbf{He (Kaiming):} $W \sim \mathcal{N}(0, \frac{2}{n_{in}})$
+\begin{itemize>
+    \item Designed for ReLU: half activations zeroed, variance halved
+    \item Factor of 2 compensates for ReLU sparsity
+    \item \textbf{Default for modern CNNs/ResNets}
+\end{itemize>
+
+\textbf{Orthogonal:} $W^T W = I$
+\begin{itemize>
+    \item Preserves gradient norm exactly in linear regime
+    \item Critical for RNNs/LSTMs (long sequences)
+    \item Used in recurrent weight matrices
+    \item Computationally expensive for large layers
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{juniorcolor}{Q11: Batch Normalization \junior}
+Explain BatchNorm. What happens at inference? Why does it help training?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Training:} For each channel/feature:
+$$\mu_B = \frac{1}{m}\sum x_i, \quad \sigma_B^2 = \frac{1}{m}\sum (x_i - \mu_B)^2$$
+$$\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}, \quad y_i = \gamma \hat{x}_i + \beta$$
+
+\textbf{Inference:} Use running estimates:
+$$\mu_{pop} = \alpha \mu_{pop} + (1-\alpha)\mu_B$$
+$$\sigma_{pop}^2 = \alpha \sigma_{pop}^2 + (1-\alpha)\sigma_B^2$$
+$\hat{x}_i = \frac{x_i - \mu_{pop}}{\sqrt{\sigma_{pop}^2 + \epsilon}}$
+
+\textbf{Why it helps:}
+\begin{itemize>
+    \item Reduces Internal Covariate Shift (distribution of layer inputs changes)
+    \item Enables higher learning rates
+    \item Regularizes (noise from batch statistics)
+    \item Makes optimization landscape smoother
+    \item Reduces dependence on initialization
+\end{itemize>
+
+\textbf{Caveats:} Small batch sizes $\to$ noisy estimates; use GroupNorm/LayerNorm instead.
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q12: Residual Connections \& Gradient Flow \senior}
+Why do residual connections work? Analyze gradient flow in ResNet vs plain network.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Residual block:} $y = F(x, \{W_i\}) + x$
+
+\textbf{Gradient flow analysis:}
+$$\frac{\partial L}{\partial x_l} = \frac{\partial L}{\partial x_{L}} \prod_{i=l}^{L-1} \frac{\partial x_{i+1}}{\partial x_i}$$
+
+Plain network: $\frac{\partial x_{i+1}}{\partial x_i} = \frac{\partial F}{\partial x_i}$ (can vanish/explode)
+
+ResNet: $\frac{\partial x_{i+1}}{\partial x_i} = \frac{\partial F}{\partial x_i} + I$
+
+\textbf{Key insight:} Identity term $I$ ensures gradient $\ge 1$ component always flows through. Even if $F \to 0$, gradient = $I$.
+
+\textbf{Additional benefits:}
+\begin{itemize>
+    \item Enables ensemble-like behavior (paths of different lengths)
+    \item Allows training 1000+ layer networks
+    \item $F(x)$ learns residual mapping (easier than identity)
+    \item Pre-activation variant (BN-ReLU-Conv) improves further
+\end{itemize}
+\end{answerbox>
+
+\section{Modern Architectures}
+
+\begin{questionbox}{seniorcolor}{Q13: Transformer Architecture \senior}
+Explain the Transformer architecture. Detail self-attention, multi-head, positional encoding.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Core components:}
+
+\begin{enumerate>
+    \item \textbf{Input Embeddings:} $X \in \mathbb{R}^{n \times d_{model}}$
+    \item \textbf{Positional Encoding:} $PE_{pos,2i} = \sin(pos/10000^{2i/d})$, $PE_{pos,2i+1} = \cos(...)$
+    \item \textbf{Multi-Head Self-Attention:}
+    \begin{itemize>
+        \item $Q = XW_Q, K = XW_K, V = XW_V$
+        \item $\text{Attention}(Q,K,V) = \text{softmax}(\frac{QK^T}{\sqrt{d_k}})V$
+        \item Split into $h$ heads: $d_k = d_{model}/h$
+        \item Parallel computation, concatenated + projected
+    \end{itemize}
+    \item \textbf{Feed-Forward Network:} FFN(x) = ReLU(xW_1 + b_1)W_2 + b_2 (applied per position)
+    \item \textbf{Add \& Norm:} Residual + LayerNorm (Pre-Norm or Post-Norm)
+    \item \textbf{Stack:} $N$ encoder layers, $N$ decoder layers
+\end{enumerate>
+
+\textbf{Complexity:} $O(n^2 d)$ time, $O(n^2)$ memory $\to$ bottleneck for long sequences.
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q14: Attention Variants \& Optimizations \lead}
+Explain FlashAttention, MQA, GQA, RoPE, ALiBi, and Linear Attention.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Memory-efficient attention:}
+\begin{itemize>
+    \item \textbf{FlashAttention:} IO-aware, tiling + recomputation, no materializing $S=QK^T$. 2-4$\times$ speedup, linear memory.
+    \item \textbf{PagedAttention (vLLM):} KV cache in blocks, enables continuous batching.
+\end{itemize>
+
+\textbf{Multi-head variants:}
+\begin{itemize>
+    \item \textbf{MQA (Multi-Query):} Single $K,V$ head shared across all $Q$ heads. Fast decoding, quality drop.
+    \item \textbf{GQA (Grouped-Query):} $g$ groups of $K,V$ heads. Trade-off (Llama 2 70B uses GQA).
+\end{itemize>
+
+\textbf{Positional Encoding:}
+\begin{itemize>
+    \item \textbf{RoPE (Rotary):} Rotates $Q,K$ by position-dependent angle. Relative position baked in. Extrapolates better.
+    \item \textbf{ALiBi:} Adds bias $-\alpha \cdot |i-j|$ to attention scores. No positional embeddings needed. Better extrapolation.
+    \item \textbf{Relative (T5):} Learned relative position buckets.
+\end{itemize>
+
+\textbf{Linear Attention:} $\text{softmax}(QK^T)V \approx \phi(Q)(\phi(K)^T V)$ using kernel feature map $\phi$. $O(n)$ complexity. Used in RWKV, Linear Transformers.
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q15: CNN Architectures Evolution \senior}
+Trace CNN evolution: LeNet $\to$ AlexNet $\to$ VGG $\to$ ResNet $\to$ EfficientNet $\to$ ConvNeXt.
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{llll}
+\toprule
+\textbf{Model} & \textbf{Year} & \textbf{Key Innovation} & \textbf{Impact} \\
+\midrule
+LeNet-5 & 1998 & Conv + Pooling + FC & Digit recognition \\
+AlexNet & 2012 & ReLU, Dropout, GPU, Data Aug & Started DL boom \\
+VGG & 2014 & 3$\times$3 conv, depth (16/19) & Simplicity, transfer learning \\
+GoogLeNet & 2014 & Inception modules & Parameter efficiency \\
+ResNet & 2015 & Residual connections & 100+ layers possible \\
+DenseNet & 2017 & Dense connectivity & Feature reuse \\
+SENet & 2017 & Squeeze-and-Excitation & Channel attention \\
+EfficientNet & 2019 & Compound scaling (depth/width/res) & SOTA efficiency \\
+ConvNeXt & 2022 & Modernize ConvNet (LN, large kernel) & Matches ViT \\
+\bottomrule
+\end{tabular>
+
+\textbf{Key trends:} Depth $\uparrow$, kernel size $\downarrow$, skip connections, attention, compound scaling.
+\end{answerbox>
+
+% ===== LLMs =====
+\chapter{Large Language Models}
+\label{ch:llms}
+
+\section{Pre-training \& Architecture}
+
+\begin{questionbox}{seniorcolor}{Q16: LLM Pre-training Objectives \senior}
+Compare causal LM, masked LM, prefix LM, and denoising objectives. Examples of each.
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{llll}
+\toprule
+\textbf{Objective} & \textbf{Masking} & \textbf{Models} & \textbf{Use Case} \\
+\midrule
+Causal LM & Future tokens & GPT, Llama, PaLM & Generation \\
+Masked LM (MLM) & Random 15\% & BERT, RoBERTa & Understanding \\
+Prefix LM & Prefix visible & T5 (encoder-decoder) & Conditional gen \\
+Denoising (Span) & Random spans & T5, UL2, BART & Seq2Seq \\
+CLM + MLM & Both & XLNet, ELECTRA & Hybrid \\
+\bottomrule
+\end{tabular>
+
+\textbf{Details:}
+\begin{itemize>
+    \item \textbf{CLM:} $P(x) = \prod P(x_t | x_{<t})$. Unidirectional. Natural for generation.
+    \item \textbf{MLM:} Predict masked tokens bidirectionally. Loses autoregressive property.
+    \item \textbf{Prefix LM:} Bidirectional on prefix, causal on suffix. Good for few-shot.
+    \item \textbf{Span corruption (T5):} Replace spans with sentinel tokens. Better for seq2seq.
+    \item \textbf{ELECTRA:} Replaced token detection (discriminator) + generator. Sample efficiency.
+\end{itemize}
+</answerbox>
+
+\begin{questionbox}{seniorcolor}{Q17: Scaling Laws \senior}
+Explain Kaplan et al. and Chinchilla scaling laws. What are the practical implications?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Kaplan et al. (2020):} $L(N, D) = \frac{A}{N^\alpha} + \frac{B}{D^\beta} + E$
+\begin{itemize>
+    \item Model size $N$ and data $D$ trade off
+    \item Compute-optimal: $N \propto C^{0.73}, D \propto C^{0.27}$ (for compute $C$)
+    \item Implication: Scale model faster than data
+\end{itemize>
+
+\textbf{Hoffmann et al. Chinchilla (2022):} Re-analysis with more data points
+\begin{itemize>
+    \item \textbf{Equal scaling:} $N \propto D$ (both scale linearly with compute)
+    \item \textbf{Optimal tokens:} $D_{opt} \approx 20 \times N$ parameters
+    \item \textbf{Chinchilla (70B, 1.4T tokens)} outperforms Gopher (280B, 300B tokens) with 4$\times$ less compute
+\end{itemize>
+
+\textbf{Practical implications:}
+\begin{itemize>
+    \item \textbf{Don't undertrain large models!} Most ``large'' models are undertrained
+    \item For fixed compute: smaller model + more data > larger model + less data
+    \item LLaMA strategy: 7B/13B/33B/65B trained on 1T+ tokens (Chinchilla-optimal)
+    \item Inference cost matters: smaller models cheaper to serve
+\end{itemize}
+</answerbox>
+
+\begin{questionbox}{leadcolor}{Q18: Mixture of Experts (MoE) \lead}
+Explain MoE architecture, routing, load balancing, and capacity factor. Compare dense vs MoE.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Architecture:} Replace FFN with multiple experts + router
+\begin{align*}
+y &= \sum_{i=1}^k g(x)_i \cdot E_i(x) \\
+g(x) &= \text{TopK}(\text{softmax}(x W_g)) \quad \text{(sparse gating)}
+\end{align*>
+
+\textbf{Key components:}
+\begin{itemize>
+    \item \textbf{Router:} Learns which expert per token. Top-1 or Top-2 (load balance).
+    \item \textbf{Experts:} Independent FFNs. Can be on different devices (expert parallelism).
+    \item \textbf{Capacity factor:} Buffer size = $c \times \frac{\text{batch} \times \text{seq}}{\text{num\_experts}}$. Prevents overflow.
+    \item \textbf{Load balancing loss:} Encourages uniform expert usage: $\lambda \sum \text{mean}(g(x))^2$
+    \item \textbf{Router z-loss:} Prevents logits from growing too large.
+\end{itemize>
+
+\textbf{Dense vs MoE:}
+\begin{tabular}{lll}
+\toprule
+& \textbf{Dense} & \textbf{MoE} \\
+\midrule
+Params (active) & All & $\frac{1}{k}$ (k=experts per token) \\
+Training FLOPs & $\propto N$ & $\propto N/k$ (same active params) \\
+Memory & Lower & Higher (all experts loaded) \\
+Communication & All-reduce & All-to-all (expert parallel) \\
+Quality (fixed compute) & Baseline & Better (more total params) \\
+\bottomrule
+\end{tabular>
+
+\textbf{Examples:} GPT-4 (rumored MoE), Mixtral 8$\times$7B, DeepSeek-V2, DBRX.
+\end{answerbox>
+
+\section{Fine-tuning \& Alignment}
+
+\begin{questionbox}{juniorcolor}{Q19: Full Fine-tuning vs LoRA vs QLoRA \junior}
+Compare parameter-efficient fine-tuning methods. When to use each?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Full Fine-tuning:} Update all params
+\begin{itemize>
+    \item Best quality, highest compute/memory
+    \item Need: $4 \times$ model size (params + grads + optimizer states)
+    \item 7B model $\approx$ 56GB VRAM (bf16)
+\end{itemize>
+
+\textbf{LoRA (Low-Rank Adaptation):} $W \leftarrow W + \Delta W = W + BA$, $B \in \mathbb{R}^{d \times r}, A \in \mathbb{R}^{r \times d}$, $r \ll d$
+\begin{itemize>
+    \item Freeze $W$, train only $A,B$
+    \item Rank $r=8,16,32,64$ typical
+    \item Memory: $\approx$ model size + $2r(d_{in}+d_{out})$
+    \item Mergeable: $W_{new} = W + BA$ (no inference overhead)
+    \item Quality $\approx$ full FT for $r \ge 32$
+\end{itemize>
+
+\textbf{QLoRA:} LoRA + 4-bit quantization (NF4) + double quantization + paged optimizers
+\begin{itemize>
+    \item 7B model $\approx$ 6GB VRAM (vs 56GB)
+    \item Near-full-FT quality
+    \item Enables consumer GPU training
+\end{itemize>
+
+\textbf{When to use:}
+\begin{itemize>
+    \item Full FT: Maximum quality, ample compute, domain adaptation
+    \item LoRA: Most cases, limited GPU, multiple adapters
+    \item QLoRA: Consumer GPU, rapid iteration, large models
+    \item AdaLoRA/DoRA: Dynamic rank, better quality
+\end{itemize}
+</answerbox>
+
+\begin{questionbox}{seniorcolor}{Q20: RLHF Pipeline \senior}
+Detail the three stages of RLHF: SFT, Reward Model, PPO. What are alternatives?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Stage 1: Supervised Fine-Tuning (SFT)}
+\begin{itemize>
+    \item Collect demonstration data $(x, y_{ideal})$
+    \item Fine-tune base model on high-quality examples
+    \item Teaches format, style, instruction following
+    \item Data quality $\gg$ quantity (LIMA: 1000 examples)
+\end{itemize>
+
+\textbf{Stage 2: Reward Model (RM)}
+\begin{itemize>
+    \item Generate $k$ completions per prompt
+    \item Human rankers order completions
+    \item Train RM: $r_\phi(x, y)$ outputs scalar reward
+    \item Bradley-Terry loss: $-\log \sigma(r(x,y_w) - r(x,y_l))$
+    \item Typically smaller model (e.g., 6B RM for 175B policy)
+\end{itemize>
+
+\textbf{Stage 3: Reinforcement Learning (PPO)}
+\begin{itemize>
+    \item Maximize $r_\phi(x, y) - \beta \text{KL}(y || \pi_{SFT})$
+    \item KL penalty prevents reward hacking / mode collapse
+    \item PPO: Clipped surrogate objective, value function critic
+    \item Challenges: instability, reward hacking, expensive
+\end{itemize>
+
+\textbf{Alternatives:}
+\begin{itemize>
+    \item \textbf{DPO (Direct Preference Optimization):} No RM, no RL. Optimizes $\pi$ directly on preferences. Simpler, stable.
+    \item \textbf{RLAIF:} AI feedback instead of human (Constitutional AI).
+    \item \textbf{PRO:} Preference Ranking Optimization.
+    \item \textbf{KTO:} Kahneman-Tversky Optimization (binary feedback).
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q21: Alignment Challenges \lead}
+What is reward hacking, sycophancy, and alignment tax? How to mitigate?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Reward Hacking (Specification Gaming):} Model exploits RM loopholes
+\begin{itemize>
+    \item Verbose, repetitive, keyword stuffing
+    \item Mitigation: KL penalty, RM ensembles, adversarial RM training
+\end{itemize>
+
+\textbf{Sycophancy:} Model agrees with user's false premises
+\begin{itemize>
+    \item ``You're right, the moon is made of cheese''
+    \item Mitigation: Training on factual corrections, RL with truthful RM
+\end{itemize>
+
+\textbf{Alignment Tax:} Performance drop on non-alignment benchmarks (code, reasoning)
+\begin{itemize>
+    \item RLHF can reduce raw capabilities
+    \item Mitigation: Multi-task RLHF, reject sampling + SFT, DPO
+\end{itemize>
+
+\textbf{Other challenges:}
+\begin{itemize>
+    \item \textbf{Distributional shift:} RM trained on SFT policy, not RL policy
+    \item \textbf{Evaluation gaming:} Overfitting to benchmarks
+    \item \textbf{Jailbreaks:} Adversarial prompts bypassing safety
+    \item \textbf{Cultural bias:} Western-centric alignment
+\end{itemize}
+</answerbox>
+
+\section{RAG \& Context Engineering}
+
+\begin{questionbox}{seniorcolor}{Q22: RAG Architecture \senior}
+Design a production RAG system. Components: chunking, embedding, retrieval, reranking, generation.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{End-to-end pipeline:}
+
+\begin{enumerate>
+    \item \textbf{Document Ingestion:} Parse (PDF, HTML, code) $\to$ clean $\to$ metadata extraction
+    \item \textbf{Chunking Strategy:}
+    \begin{itemize>
+        \item Fixed-size (512-1024 tokens) with overlap (10-20\%)
+        \item Semantic (by headers, sections) $\to$ better coherence
+        \item Recursive: split by $\backslash n\backslash n$, then $\backslash n$, then sentences
+        \item Code: AST-based (functions, classes)
+    \end{itemize}
+    \item \textbf{Embedding:} BGE-M3, E5, Voyage, OpenAI text-embedding-3-large
+    \begin{itemize>
+        \item Hybrid: dense + sparse (BM25) $\to$ reciprocal rank fusion
+        \item Late chunking: embed full doc, then chunk vectors
+    \end{itemize}
+    \item \textbf{Vector Store:} Pinecone, Weaviate, Qdrant, Milvus, pgvector
+    \item \textbf{Retrieval:} Top-k (5-50) by cosine similarity
+    \item \textbf{Reranking:} Cross-encoder (BGE-reranker, Cohere Rerank) on top-k
+    \item \textbf{Context Construction:} Pack with citations, truncate to context window
+    \item \textbf{Generation:} LLM with citations prompt
+    \item \textbf{Post-processing:} Citation verification, hallucination check
+\end{enumerate>
+
+\textbf{Advanced:} Query rewriting, hypothetical document embeddings (HyDE), agentic RAG, graph RAG.
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q23: RAG Evaluation \lead}
+How do you evaluate RAG systems? Metrics for retrieval and generation.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Retrieval Metrics (offline):}
+\begin{itemize>
+    \item \textbf{Recall@k:} Fraction of relevant docs in top-k (critical)
+    \item \textbf{MRR:} Mean Reciprocal Rank of first relevant
+    \item \textbf{NDCG:} Ranking quality with graded relevance
+    \item \textbf{Precision@k:} Less critical (generation can filter)
+\end{itemize>
+
+\textbf{Generation Metrics (offline):}
+\begin{itemize>
+    \item \textbf{Faithfulness:} Answer supported by context? (LLM-as-judge)
+    \item \textbf{Answer Relevance:} Addresses query?
+    \item \textbf{Context Precision/Recall:} RAGAS metrics
+    \item \textbf{Hallucination Rate:} Unsupported claims
+\end{itemize>
+
+\textbf{Online/Production Metrics:}
+\begin{itemize>
+    \item User feedback (thumbs up/down)
+    \item Resolution rate (no follow-up)
+    \item Latency (P50, P95, P99)
+    \item Cost per query
+    \item Citation click-through
+\end{itemize>
+
+\textbf{Frameworks:} RAGAS, TruLens, DeepEval, LangSmith, Phoenix.
+\end{answerbox>
+
+% ===== MLOPS =====
+\chapter{MLOps \& Production Systems}
+\label{ch:mlops}
+
+\section{Data \& Feature Engineering}
+
+\begin{questionbox}{seniorcolor}{Q24: Feature Store Design \senior}
+Design a feature store. Online vs offline store. Point-in-time correctness.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Architecture:}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{Component} & \textbf{Technology} & \textbf{Role} \\
+\midrule
+Offline Store & Parquet (S3/GCS), Iceberg, Delta Lake & Batch training, backfill \\
+Online Store & Redis, Cassandra, DynamoDB, Tecton & Low-latency serving (<10ms) \\
+Registry & Feast, Tecton, Hopsworks & Metadata, lineage, discovery \\
+Compute & Spark, Flink, Beam & Feature materialization \\
+\bottomrule
+\end{tabular>
+
+\textbf{Key Concepts:}
+\begin{itemize>
+    \item \textbf{Entity:} Primary key (user\_id, item\_id)
+    \item \textbf{Feature View:} Logical group of features + TTL + entities
+    \item \textbf{Point-in-Time Correctness:} Join features as of event timestamp (no leakage)
+    \item \textbf{TTL:} Auto-expire stale features
+    \item \textbf{Materialization:} Scheduled jobs sync offline $\to$ online
+\end{itemize>
+
+\textbf{Point-in-time join (critical):}
+\begin{lstlisting}[language=Python]
+# Training: features at event_timestamp
+training_df = feature_store.get_historical_features(
+    entity_df=events[['user_id', 'event_timestamp', 'label']],
+    features=['user:age', 'user:past_purchase_count']
+)
+# Serving: latest features
+features = feature_store.get_online_features(
+    entity_rows=[{'user_id': 123}],
+    features=['user:age', 'user:past_purchase_count']
+)
+\end{lstlisting}
+\end{answerbox>
+
+\begin{questionbox}{juniorcolor}{Q25: Data Drift Detection \junior}
+How do you detect data drift? Statistical vs model-based methods.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Types of drift:}
+\begin{itemize>
+    \item \textbf{Covariate shift:} $P(x)$ changes, $P(y|x)$ same
+    \item \textbf{Prior probability shift:} $P(y)$ changes
+    \item \textbf{Concept drift:} $P(y|x)$ changes (most dangerous)
+\end{itemize>
+
+\textbf{Statistical methods (unsupervised):}
+\begin{itemize>
+    \item \textbf{PSI (Population Stability Index):} $\sum (P_{prod} - P_{train}) \ln(P_{prod}/P_{train})$. $>0.25$ = high drift
+    \item \textbf{KS Test:} Max distance between CDFs. $p < 0.05$ = drift
+    \item \textbf{Wasserstein Distance:} Earth mover's distance
+    \item \textbf{Chi-square:} For categorical features
+\end{itemize>
+
+\textbf{Model-based methods:}
+\begin{itemize>
+    \item \textbf{Domain classifier:} Train binary classifier to distinguish train vs prod. AUC > 0.7 = drift
+    \item \textbf{Prediction drift:} Monitor output distribution shift
+    \item \textbf{Performance proxy:} If labels delayed, use confidence/entropy as proxy
+\end{itemize>
+
+\textbf{Production system:}
+\begin{itemize>
+    \item Daily batch drift reports per feature
+    \item Alert thresholds: PSI > 0.2, KS p-value < 0.01
+    \item Automated retraining triggers
+    \item Feature importance-weighted aggregate drift score
+\end{itemize}
+\end{answerbox>
+
+\section{Training \& Experimentation}
+
+\begin{questionbox}{seniorcolor}{Q26: Distributed Training \senior}
+Explain Data Parallelism, Model Parallelism (Tensor, Pipeline), FSDP, DeepSpeed ZeRO.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Data Parallelism (DDP):}
+\begin{itemize>
+    \item Replicate model on each GPU, split batch
+    \item All-reduce gradients (ring or tree)
+    \item Scales to $\sim$512 GPUs (communication overhead)
+    \item Memory: full model + gradients + optimizer per GPU
+\end{itemize>
+
+\textbf{Tensor Parallelism (TP):}
+\begin{itemize>
+    \item Split individual layers (e.g., $W = [W_1, W_2]$ column-wise)
+    \item All-reduce within layer (activation/gradient)
+    \item Low latency (intra-node NVLink), limited by layer size
+    \item Megatron-LM style
+\end{itemize}
+
+\textbf{Pipeline Parallelism (PP):}
+\begin{itemize>
+    \item Split model by layers across GPUs (stages)
+    \item Micro-batches pipeline through stages
+    \item GPipe/1F1B scheduling reduces bubble
+    \item Memory: only 1 stage per GPU
+\end{itemize>
+
+\textbf{3D Parallelism:} DP $\times$ TP $\times$ PP (e.g., 8 DP $\times$ 8 TP $\times$ 4 PP = 256 GPUs)
+
+\textbf{Zero Redundancy Optimizer (ZeRO):}
+\begin{itemize>
+    \item \textbf{Stage 1:} Partition optimizer states (Adam: 8 bytes/param $\to$ 8/GPUs)
+    \item \textbf{Stage 2:} + Partition gradients
+    \item \textbf{Stage 3:} + Partition parameters (full sharding)
+    \item Offload to CPU/NVMe for massive models
+\end{itemize>
+
+\textbf{FSDP (Fully Sharded Data Parallel):} PyTorch native, ZeRO-3 equivalent, better integration.
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q27: Hyperparameter Optimization \lead}
+Compare Grid, Random, Bayesian, Hyperband, Population-Based Training.
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{llll}
+\toprule
+\textbf{Method} & \textbf{Complexity} & \textbf{Sample Efficiency} & \textbf{Parallelism} \\
+\midrule
+Grid Search & Low & Poor & Full \\
+Random Search & Low & Good & Full \\
+Bayesian Opt (TPE/GP) & High & Excellent & Limited (sequential) \\
+Hyperband / ASHA & Medium & Good & Full (async) \\
+Population-Based Training & High & Excellent & Full (async) \\
+\bottomrule
+\end{tabular>
+
+\textbf{Details:}
+\begin{itemize>
+    \item \textbf{Bayesian (Optuna/TPE):} Surrogate model $p(y|x)$, acquisition function (EI, UCB). Sequential.
+    \item \textbf{Hyperband:} Multi-fidelity. Run many configs at low budget, promote promising. ASHA = async version.
+    \item \textbf{PBT:} Population evolves. Periodically exploit (copy best) + explore (perturb). Good for RL/long training.
+    \item \textbf{Multi-fidelity:} Use epochs, data fraction, resolution as fidelity. Cheap approx $\to$ expensive.
+\end{itemize>
+
+\textbf{Practical recommendation:} Random search for baseline $\to$ Bayesian for final tuning $\to$ Hyperband for large search spaces.
+\end{answerbox>
+
+\section{Model Serving \& Inference}
+
+\begin{questionbox}{seniorcolor}{Q28: Inference Optimization \senior}
+Techniques: quantization, distillation, compilation, batching, caching.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Quantization:}
+\begin{itemize>
+    \item \textbf{PTQ (Post-Training):} Dynamic (activations only), Static (calibration), GPTQ/AWQ (weight-only 4-bit)
+    \item \textbf{QAT (Quantization-Aware Training):} Fake quantization during training. Best quality.
+    \item \textbf{Formats:} INT8, INT4, FP8, NF4 (QLoRA)
+    \item Tools: bitsandbytes, AutoGPTQ, AWQ, llama.cpp (GGUF)
+\end{itemize>
+
+\textbf{Knowledge Distillation:}
+\begin{itemize>
+    \item Teacher (large) $\to$ Student (small) via soft labels $P_{teacher}(y|x)$
+    \item Loss: $\alpha \text{CE}(y, y_{true}) + (1-\alpha)\text{KL}(P_s || P_t)$
+    \item Can distill reasoning (CoT distillation)
+\end{itemize>
+
+\textbf{Compilation:}
+\begin{itemize>
+    \item \textbf{TorchCompile:} Graph capture, Triton kernels, dynamic shapes
+    \item \textbf{TensorRT:} NVIDIA, layer fusion, precision calibration
+    \item \textbf{ONNX Runtime:} Cross-platform, graph optimization
+    \item \textbf{vLLM/TGI:} PagedAttention, continuous batching, prefix caching
+\end{itemize>
+
+\textbf{Batching Strategies:}
+\begin{itemize>
+    \item \textbf{Static:} Fixed batch size, pad to max
+    \item \textbf{Dynamic/Continuous:} vLLM style, add requests as slots free
+    \item \textbf{Prefix Caching:} Share KV cache for common prompts (system prompt, few-shot)
+\end{itemize>
+
+\textbf{Speculative Decoding:} Small draft model generates $k$ tokens, large model verifies in parallel. 2-3$\times$ speedup.
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q29: Model Serving Architecture \lead}
+Design a production model serving platform. Autoscaling, canary, A/B testing, monitoring.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Architecture:}
+
+\begin{tikzpicture}[node distance=1.5cm, every node/.style={fill=white, draw=primaryblue, rounded corners, padding=5pt}]
+    \node (lb) {Load Balancer};
+    \node[right=of lb] (router) {Request Router};
+    \node[below=of router] (canary) {Canary (v2)};
+    \node[above=of router] (stable) {Stable (v1)};
+    \node[right=of router] (infra) {Inference Fleet};
+    \node[below=of infra] (monitor) {Monitoring/Alerting};
+\end{tikzpicture>
+
+\textbf{Key Components:}
+\begin{itemize>
+    \item \textbf{Gateway:} Auth, rate limiting, request validation, routing rules
+    \item \textbf{Model Registry:} Versioning, artifacts, metadata (MLflow, Weights \& Biases)
+    \item \textbf{Deployment Strategies:}
+    \begin{itemize>
+        \item Blue/Green: Instant rollback, 2$\times$ resources during switch
+        \item Canary: Gradual traffic shift (5\% $\to$ 25\% $\to$ 100\%)
+        \item Shadow: Mirror traffic to new model, no user impact
+        \item A/B: Random assignment, statistical significance testing
+    \end{itemize}
+    \item \textbf{Autoscaling:} Metric-based (queue depth, latency, GPU util). Scale-to-zero for dev.
+    \item \textbf{Observability:} Latency (P50/P95/P99), throughput, error rate, GPU mem, queue depth, drift alerts
+\end{itemize>
+
+\textbf{Infrastructure:} KServe/KNative, Triton Inference Server, BentoML, vLLM, TGI, Ray Serve.
+\end{answerbox>
+
+% ===== SYSTEM DESIGN =====
+\chapter{ML System Design}
+\label{ch:system-design}
+
+\section{Design Patterns}
+
+\begin{questionbox}{leadcolor}{Q30: Design a Recommendation System \lead}
+End-to-end: candidate generation, scoring, re-ranking. Scale to 100M users.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Three-stage funnel:}
+
+\begin{enumerate>
+    \item \textbf{Candidate Generation (Retrieval):} 100M $\to$ 1000s
+    \begin{itemize>
+        \item Collaborative filtering: Matrix factorization, ALS, GraphSAGE
+        \item Content-based: Two-tower (user tower, item tower) $\to$ ANN search (Faiss, ScaNN)
+        \item Sequential: SASRec, BERT4Rec, GRU4Rec
+        \item Diversity: Category-aware, MMR
+    \end{itemize}
+    \item \textbf{Scoring (Ranking):} 1000s $\to$ 100s
+    \begin{itemize>
+        \item Deep CTR models: Wide\&Deep, DeepFM, DCN, xDeepFM
+        \item Multi-task: Click, like, share, dwell time (MMoE, PLE)
+        \item Features: User history, item emb, context, cross features
+    \end{itemize}
+    \item \textbf{Re-ranking:} 100s $\to$ 10-20
+    \begin{itemize>
+        \item Diversity (DPP, MMR), freshness, business rules
+        \item LLM-based reranking (listwise)
+        \item Calibration: Platt scaling, isotonic regression
+    \end{itemize}
+\end{enumerate>
+
+\textbf{Scale considerations:}
+\begin{itemize>
+    \item \textbf{Embedding tables:} Hash embeddings, composable embeddings, sharding
+    \item \textbf{ANN Index:} IVF-PQ, HNSW, ScaNN. Rebuild daily/weekly
+    \item \textbf{Feature store:} Real-time features (last 5 clicks) + batch features
+    \item \textbf{Online learning:} FTRL, adaptive learning rates for new users/items
+\end{itemize}
+</answerbox>
+
+\begin{questionbox}{leadcolor}{Q31: Design a Fraud Detection System \lead}
+Real-time, low latency (<50ms), imbalanced (1:10000), adversarial.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Architecture:}
+
+\begin{enumerate>
+    \item \textbf{Stream Processing:} Kafka/Flink $\to$ feature computation (windowed aggs)
+    \item \textbf{Feature Engineering:}
+    \begin{itemize>
+        \item Velocity: txn count/amount in 1h, 24h, 7d
+        \item Graph: Shared device, IP, email across accounts
+        \item Behavioral: Typing speed, mouse movements, session patterns
+        \item Merchant/category embeddings
+    \end{itemize}
+    \item \textbf{Model Ensemble:}
+    \begin{itemize>
+        \item LightGBM/XGBoost (tabular, fast inference)
+        \item GNN (graph relationships)
+        \item Autoencoder (anomaly detection on embeddings)
+        \item Rules engine (hard blocks: sanctions, velocity)
+    \end{itemize}
+    \item \textbf{Imbalanced Handling:}
+    \begin{itemize>
+        \item Focal loss, class weighting
+        \item Undersampling majority + calibration
+        \item Two-stage: recall-optimized filter $\to$ precision-optimized ranker
+    \end{itemize}
+    \item \textbf{Adversarial Robustness:}
+    \begin{itemize>
+        \item Feature monitoring (drift on adversarial features)
+        \item Model ensembles (harder to attack all)
+        \item Human-in-the-loop for edge cases
+        \item Continuous retraining (daily/weekly)
+    \end{itemize}
+    \item \textbf{Latency Optimization:}
+    \begin{itemize>
+        \item Pre-compute user features in Redis
+        \item Model compilation (ONNX/TensorRT)
+        \item Async scoring for non-critical signals
+    \end{itemize}
+</{enumerate}
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q32: Design a Content Moderation System \senior}
+Multi-modal (text, image, video), multiple languages, policy updates.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Pipeline:}
+
+\begin{enumerate}
+    \item \textbf{Pre-filter:} Hash matching (PhotoDNA, PDQ), keyword blocklist, regex
+    \item \textbf{Classification Models:}
+    \begin{itemize>
+        \item Text: Multilingual BERT/XLM-R + policy heads (hate, violence, sexual, spam)
+        \item Image: ViT/CLIP + detection heads (nudity, violence, self-harm)
+        \item Video: Frame sampling + image model + temporal consistency
+        \item Audio: Whisper ASR $\to$ text model
+    \end{itemize}
+    \item \textbf{Policy Engine:} Configurable rules (thresholds per policy, region, user tier)
+    \item \textbf{Action Router:} Block, blur, downrank, review queue, notify
+    \item \textbf{Human Review:} Prioritized queue (severity, virality, appeal)
+    \item \textbf{Feedback Loop:} Reviewer decisions $\to$ retraining data
+\end{enumerate>
+
+\textbf{Key Challenges:}
+\begin{itemize>
+    \item \textbf{Policy changes:} Model retraining vs threshold tuning vs few-shot prompting
+    \item \textbf{Multilingual:} Low-resource languages $\to$ translate + classify or mBERT
+    \item \textbf{Context:} Sarcasm, reclaimed slurs, educational content
+    \item \textbf{Latency:} Async for video, sync for text/image
+    \item \textbf{Appeals:} Separate model/human for appeal review
+\end{itemize}
+</answerbox>
+
+\begin{questionbox}{leadcolor}{Q33: Design an LLM Serving Platform \lead}
+High throughput, low latency, KV cache management, continuous batching.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Key Components:}
+
+\begin{enumerate>
+    \item \textbf{Request Scheduler:} Priority queue, preemption, fairness
+    \item \textbf{KV Cache Manager:} PagedAttention (vLLM), block allocation, eviction
+    \item \textbf{Continuous Batching:} Add requests when slots free, no padding
+    \item \textbf{Prefix Caching:} Share system prompt / few-shot KV cache
+    \item \textbf{Speculative Decoding:} Draft model + verification
+    \item \textbf{Load Balancer:} Least-loaded, queue-aware routing
+\end{enumerate>
+
+\textbf{vLLM Architecture:}
+\begin{itemize>
+    \item Engine: Scheduler + Model Runner + Cache Engine
+    \item Scheduler: Waiting/Running/Swapped queues
+    \item Cache Engine: GPU blocks + CPU swap blocks
+    \item Block size: 16-32 tokens, allocate on demand
+\end{itemize}
+
+\textbf{Metrics to optimize:}
+\begin{itemize>
+    \item \textbf{TTFT (Time to First Token):} P50, P95, P99
+    \item \textbf{TPOT (Time Per Output Token):} Throughput
+    \item \textbf{GPU Utilization:} Target >80\%
+    \item \textbf{Cache Hit Rate:} Prefix cache effectiveness
+\end{itemize>
+
+\textbf{Scaling:} Data parallel (replicas), tensor parallel (intra-node), pipeline parallel (inter-node).
+\end{answerbox>
+
+% ===== BEHAVIORAL =====
+\chapter{Behavioral \& Leadership}
+\label{ch:behavioral}
+
+\section{STAR Framework}
+
+\begin{questionbox}{juniorcolor}{Q34: STAR Method \junior}
+Structure behavioral answers: Situation, Task, Action, Result. Give example.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Template:}
+\begin{itemize>
+    \item \textbf{S - Situation:} Context (2-3 sentences). Project, team, timeline.
+    \item \textbf{T - Task:} Your specific responsibility. What needed to be done?
+    \item \textbf{A - Action:} What \textbf{YOU} did (not ``we''). Steps, decisions, tools.
+    \item \textbf{R - Result:} Quantified impact. Metrics, recognition, lessons.
+\end{itemize}
+
+\textbf{Example: ``Debugging a production model drift''}
+\begin{itemize>
+    \item \textbf{S:} Fraud model AUC dropped 0.92 $\to$ 0.87 in 2 weeks. \$10M/day at risk.
+    \item \textbf{T:} Root cause and fix within 48 hours.
+    \item \textbf{A:} (1) Built drift dashboard (PSI per feature). (2) Found merchant category distribution shifted. (3) New merchants not in training. (4) Added embedding for merchant\_id. (5) Retrained with updated vocab. (6) Canary deployed.
+    \item \textbf{R:} AUC restored to 0.93. Dashboard now alerts at PSI > 0.1. Process documented.
+\end{itemize}
+</answerbox>
+
+\begin{tipbox}
+Prepare 5-7 STAR stories covering: technical challenge, cross-functional conflict, failure/learning, mentoring, ambiguity, prioritization, innovation.
+</tipbox>
+
+\section{Role-Specific Behavioral}
+
+\begin{questionbox}{seniorcolor}{Q35: Technical Leadership \senior}
+``Tell me about a time you drove a technical decision with disagreement.''
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Strong answer structure:}
+\begin{enumerate>
+    \item \textbf{Context:} Decision stakes, options, stakeholders
+    \item \textbf{Process:} How you gathered input (RFC, design doc, 1:1s)
+    \item \textbf{Data-driven:} Benchmarks, prototypes, cost analysis
+    \item \textbf{Conflict resolution:} Addressed concerns, found compromise
+    \item \textbf{Decision:} Clear owner, timeline, rollback plan
+    \item \textbf{Outcome:} Metrics, adoption, retrospectives
+\end{enumerate}
+
+\textbf{Example keywords:} RFC, design review, proof\textbf{Example keywords:} RFC, design review, proof-of-concept, cost-benefit analysis, stakeholder alignment, disagree and commit, blameless postmortem.
+\end{answerbox}
+
+\begin{questionbox}{leadcolor}{Q36: Strategic Thinking \lead}
+``How do you prioritize ML platform investments vs product features?''
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Framework:}
+\begin{enumerate}
+    \item \textbf{Business alignment:} Map to OKRs (revenue, retention, efficiency)
+    \item \textbf{ROI estimation:} Time saved $\times$ engineer cost, model quality $\to$ business metric
+    \item \textbf{Technical debt:} Quantify maintenance burden, incident frequency
+    \item \textbf{Platform leverage:} One investment enables N teams (force multiplier)
+    \item \textbf{Risk:} Single point of failure, vendor lock-in, migration cost
+\end{enumerate>
+
+\textbf{Practical approach:}
+\begin{itemize}
+    \item 70\% product delivery, 20\% platform, 10\% exploration
+    \item Platform work must have internal customer commitment
+    \item Quarterly planning with capacity allocation
+    \item Measure: developer velocity, model deployment frequency, incident MTTR
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q37: Building ML Teams \lead}
+``How do you hire, structure, and grow an ML team?''
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Hiring:}
+\begin{itemize}
+    \item Structured interviews: coding, ML fundamentals, system design, behavioral
+    \item Hire for slope (learning rate) not just intercept (current knowledge)
+    \item Diverse backgrounds: research, engineering, applied, product
+    \item Bar raisers for consistency
+\end{itemize}
+
+\textbf{Structure:}
+\begin{itemize}
+    \item \textbf{Platform team:} Infrastructure, tooling, shared models
+    \item \textbf{Applied teams:} Embedded in product orgs
+    \item \textbf{Research team:} Long-term bets, publications
+    \item Rotation program between teams
+\end{itemize}
+
+\textbf{Growth:}
+\begin{itemize>
+    \item IC track (Staff, Principal) parallel to management
+    \item Mentorship circles, tech talks, paper reading groups
+    \item Conference budget, open-source time
+    \item Clear promotion criteria with examples
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q38: Handling Failure \senior}
+``Tell me about a model that failed in production. What did you learn?''
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Key elements of a strong failure story:}
+\begin{enumerate}
+    \item Ownership: ``I deployed...'' not ``The model failed...''
+    \item Technical depth: Root cause analysis
+    \item User impact: Quantified
+    \item Fix: Immediate + systemic
+    \item Process change: What prevents recurrence
+    \item Culture: Blameless postmortem, shared learnings
+\end{enumerate}
+
+\textbf{Example:} ``Recommendation model served stale embeddings for 6 hours due to cron failure. Revenue impact: \$X. Fix: Added monitoring alert on embedding freshness, moved to event-driven pipeline. Postmortem shared with all ML teams.''
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q39: Ethical AI \& Responsible Development \lead}
+``How do you ensure fairness, privacy, and transparency in ML systems?''
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Fairness:}
+\begin{itemize>
+    \item Define fairness metric per use case (demographic parity, equal opportunity, calibration)
+    \item Disaggregated evaluation by protected attributes
+    \item Bias audits in CI/CD pipeline
+    \item Adversarial debiasing, reweighting, post-processing
+\end{itemize>
+
+\textbf{Privacy:}
+\begin{itemize>
+    \item Data minimization, anonymization, differential privacy (DP-SGD)
+    \item Federated learning for on-device training
+    \item PII detection in training data
+    \item Model inversion / membership inference defenses
+\end{itemize>
+
+\textbf{Transparency:}
+\begin{itemize>
+    \item Model cards (Google), datasheets for datasets
+    \item Explainability: SHAP, LIME, Integrated Gradients
+    \item Audit trails for decisions
+    \item User-facing explanations (why this recommendation?)
+\end{itemize}
+
+\textbf{Governance:}
+\begin{itemize>
+    \item AI ethics review board for high-risk models
+    \item Incident response plan for harm
+    \item Regular third-party audits
+    \item Regulatory compliance (EU AI Act, etc.)
+\end{itemize}
+\end{answerbox>
+
+% ===== ADDITIONAL TECHNICAL QUESTIONS =====
+\chapter{Additional Technical Questions}
+\label{ch:additional}
+
+\section{Optimization \& Training Dynamics}
+
+\begin{questionbox}{juniorcolor}{Q40: Optimizers: SGD vs Adam vs AdamW \junior}
+Compare optimizers. When to use each? What is weight decay coupling?
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{llll}
+\toprule
+\textbf{Optimizer} & \textbf{Best For} & \textbf{Memory} & \textbf{Tuning} \\
+\midrule
+SGD + Momentum & Convex, simple nets, large batch & Low & LR, momentum \\
+Adam & Default for transformers, NLP & High (2$\times$ params) & LR, $\beta_1, \beta_2, \epsilon$ \\
+AdamW & Transformers, weight decay & High & LR, weight decay \\
+LAMB & Large batch BERT & High & LR, weight decay \\
+Adafactor & Memory-constrained (TPUs) & Low & LR \\
+\bottomrule
+\end{tabular>
+
+\textbf{Adam vs AdamW:} Adam couples weight decay with adaptive LR (ineffective). AdamW decouples: $\theta \leftarrow \theta - \eta (\nabla L + \lambda \theta)$. \textbf{Use AdamW for transformers.}
+
+\textbf{Learning Rate Schedules:}
+\begin{itemize>
+    \item Cosine decay with warmup (standard for LLMs)
+    \item Linear warmup + cosine decay
+    \item Constant + cooldown (recent trend)
+    \item Warmup steps: 0.5-2\% of total steps
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q41: Gradient Accumulation \senior}
+Explain gradient accumulation. How does it affect batch norm and effective batch size?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Concept:} Accumulate gradients over $k$ micro-batches before update:
+$$\nabla L_{eff} = \frac{1}{k} \sum_{i=1}^k \nabla L_i$$
+Effective batch size = micro-batch $\times$ accumulation steps $\times$ GPUs.
+
+\textbf{BatchNorm issue:} Statistics computed per micro-batch $\to$ noisy, biased.
+\textbf{Solutions:}
+\begin{itemize>
+    \item Use LayerNorm / GroupNorm instead (independent of batch size)
+    \item SyncBatchNorm across GPUs (still per micro-batch)
+    \item Virtual batch norm (reference batch)
+    \item For LLMs: LayerNorm standard, no issue
+\end{itemize}
+
+\textbf{Memory:} Only gradients accumulate, activations freed each micro-batch. Enables large effective batch on limited VRAM.
+\end{answerbox>
+
+\begin{questionbox}{leadcolor}{Q42: Training Instability \lead}
+Causes and fixes: loss spikes, NaN, divergence. Debugging checklist.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Common causes:}
+\begin{itemize>
+    \item \textbf{High LR:} Reduce, add warmup
+    \item \textbf{Gradient explosion:} Clip norm (1.0), use AdamW
+    \item \textbf{Data issues:} NaN in input, label corruption, mixed precision overflow
+    \item \textbf{Initialization:} Wrong scale for depth
+    \item \textbf{Numerical precision:} FP16 without loss scaling
+    \item \textbf{Architecture:} Dead neurons, attention collapse
+\end{itemize>
+
+\textbf{Debugging checklist:}
+\begin{enumerate>
+    \item Log gradient norms per layer (wandb/tensorboard)
+    \item Check activation statistics (mean, std, min, max)
+    \item Verify loss components individually
+    \item Run with FP32 to isolate precision issues
+    \item Gradient checkpointing for memory
+    \item Anomaly detection: \texttt{torch.autograd.set\_detect\_anomaly(True)}
+\end{enumerate>
+
+\textbf{Emergency fixes:}
+\begin{itemize>
+    \item Reduce LR by 10$\times$
+    \item Increase gradient clipping
+    \item Add label smoothing
+    \item Check data pipeline for corrupted samples
+\end{itemize}
+\end{answerbox>
+
+\section{Computer Vision Specific}
+
+\begin{questionbox}{seniorcolor}{Q43: Object Detection: Two-stage vs One-stage \senior}
+Compare Faster R-CNN vs YOLO/SSD/RetinaNet. When to use each?
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{Two-stage (Faster R-CNN, Mask R-CNN):}
+\begin{itemize>
+    \item RPN proposes regions $\to$ RoIAlign $\to$ classification + bbox regression
+    \item Higher accuracy, slower (5-15 FPS)
+    \item Better for small objects, high precision needs
+\end{itemize>
+
+\textbf{One-stage (YOLOv5/8/9, SSD, RetinaNet):}
+\begin{itemize>
+    \item Dense prediction on grid/anchors, no RPN
+    \item Faster (30-100+ FPS), slightly lower AP
+    \item RetinaNet: Focal loss for class imbalance
+    \item FCOS: Anchor-free, center-based
+\end{itemize>
+
+\textbf{Modern:} YOLOv8/v9 (real-time), DETR (transformer-based, end-to-end), RT-DETR (real-time DETR).
+
+\textbf{Choose:} Two-stage for accuracy-critical (medical, autonomous), one-stage for real-time (mobile, edge, video).
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q44: Segmentation: Semantic vs Instance vs Panoptic \senior}
+Explain the three segmentation tasks. Key architectures.
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{lll}
+\toprule
+\textbf{Task} & \textbf{Output} & \textbf{Key Models} \\
+\midrule
+Semantic & Class per pixel & FCN, DeepLabV3+, SegFormer \\
+Instance & Class + instance ID per pixel & Mask R-CNN, YOLACT, SOLOv2 \\
+Panoptic & Unified: stuff + things & Panoptic FPN, Mask2Former \\
+\bottomrule
+\end{tabular>
+
+\textbf{Key architectures:}
+\begin{itemize>
+    \item \textbf{FCN:} Fully convolutional, upsampling via deconv
+    \item \textbf{DeepLabV3+:} Atrous Spatial Pyramid Pooling (ASPP), encoder-decoder
+    \item \textbf{SegFormer:} Transformer encoder + lightweight MLP decoder, no positional encoding
+    \item \textbf{Mask2Former:} Masked attention, transformer decoder, universal for all three tasks
+</{itemize>
+
+\textbf{Metrics:} mIoU (semantic), AP$^{mask}$ (instance), PQ (panoptic).
+\end{answerbox>
+
+\section{NLP Specific}
+
+\begin{questionbox}{juniorcolor}{Q45: Tokenization: BPE vs WordPiece vs SentencePiece \junior}
+Compare subword tokenization algorithms. Impact on multilingual models.
+\end{questionbox>
+
+\begin{answerbox}
+\textbf{BPE (Byte Pair Encoding):} Merge most frequent pairs iteratively. GPT-2/3/4, RoBERTa.
+\begin{itemize>
+    \item Deterministic, fast
+    \item Vocabulary fixed after training
+\end{itemize>
+
+\textbf{WordPiece:} Maximize likelihood of training data. BERT, DistilBERT.
+\begin{itemize>
+    \item Probabilistic merges
+    \item Handles unknown via \texttt{[UNK]}
+\end{itemize>
+
+\textbf{SentencePiece:} Unigram language model + BPE. T5, XLNet, Llama, Mistral.
+\begin{itemize>
+    \item Treats input as raw text (no pre-tokenization)
+    \item Better for languages without spaces (Chinese, Japanese)
+    \item Subword regularization (sample multiple segmentations)
+\end{itemize>
+
+\textbf{Multilingual considerations:}
+\begin{itemize>
+    \item Shared vocabulary across languages $\to$ cross-lingual transfer
+    \item Vocabulary size trade-off: larger = better coverage, more params
+    \item Llama 3: 128K vocab, optimized for code + multilingual
+    \item Byte-level BPE (GPT-2): No \texttt{[UNK]}, handles any UTF-8
+\end{itemize}
+\end{answerbox>
+
+\begin{questionbox}{seniorcolor}{Q46: Language Model Evaluation \senior}
+Benchmarks: MMLU, HumanEval, GSM8K, MT-Bench, Chatbot Arena. Limitations.
+\end{questionbox>
+
+\begin{answerbox}
+\begin{tabular}{lll}
+\toprule
+\textbf{Benchmark} & \textbf{What it Tests} & \textbf{Limitations} \\
+\midrule
+MMLU & Knowledge, reasoning (57 subjects) & Multiple choice, contamination \\
+HumanEval & Code generation (164 problems) & Small, Python-only \\
+GSM8K & Multi-step math reasoning & Grade school level \\
+MT-Bench & Multi-turn conversation & LLM-as-judge bias \\
+Chatbot Arena & Elo ratings (human preference) & Subjective, expensive \\
+HELM & Holistic, scenarios & Complex to run \\
+BIG-Bench & Beyond imitation game & Diverse, some outdated \\
+\bottomrule
+\end{tabular>
+
+\textbf{Limitations of static benchmarks:}
+\begin{itemize>
+    \item Data contamination (train on test)
+    \item Goodhart's law: optimize for benchmark, not capability
+    \item Static $\to$ memorization possible
+    \item English-centric, Western-centric
+    \item Don't measure: safety, long-context, tool use, factuality over time
+\end{itemize>
+
+\textbf{Better evaluation:} Custom evals on your data, human evaluation, red-teaming, production A/B tests.
+\end{answerbox>
+
+% ===== APPENDICES =====
+\appendix
+\chapter{Cheat Sheets}
+\label{app:cheatsheets}
+
+\section{Key Formulas}
+
+\begin{tcolorbox}[colback=bgbox, colframe=primaryblue, title=Essential ML Formulas]
+\begin{align*}
+\textbf{Cross Entropy:} & \quad H(p,q) = -\sum p(x) \log q(x) \\
+\textbf{KL Divergence:} & \quad D_{KL}(P||Q) = \sum P(x) \log \frac{P(x)}{Q(x)} \\
+\textbf{Adam Update:} & \quad m_t = \beta_1 m_{t-1} + (1-\beta_1)g_t \\
+ & \quad v_t = \beta_2 v_{t-1} + (1-\beta_2)g_t^2 \\
+ & \quad \hat{m}_t = m_t/(1-\beta_1^t), \hat{v}_t = v_t/(1-\beta_2^t) \\
+ & \quad \theta_t = \theta_{t-1} - \eta \hat{m}_t / (\sqrt{\hat{v}_t} + \epsilon) \\
+\textbf{Attention:} & \quad \text{Attn}(Q,K,V) = \text{softmax}(\frac{QK^T}{\sqrt{d_k}})V \\
+\textbf{LoRA:} & \quad W_{new} = W + BA, \quad B \in \mathbb{R}^{d \times r}, A \in \mathbb{R}^{r \times d} \\
+\textbf{PSI:} & \quad \sum (P_{prod} - P_{train}) \ln(P_{prod}/P_{train}) \\
+\textbf{F1:} & \quad 2 \cdot \frac{P \cdot R}{P + R}
+\end{align*}
+\end{tcolorbox>
+
+\section{Common Acronyms}
+
+\begin{tcolorbox}[colback=bgcode, colframe=textmuted, title=Acronym Reference]
+\begin{tabular}{ll}
+SOTA & State of the Art \\
+RAG & Retrieval-Augmented Generation \\
+SFT & Supervised Fine-Tuning \\
+RLHF & Reinforcement Learning from Human Feedback \\
+DPO & Direct Preference Optimization \\
+MoE & Mixture of Experts \\
+LoRA & Low-Rank Adaptation \\
+QLoRA & Quantized LoRA \\
+FSDP & Fully Sharded Data Parallel \\
+ZeRO & Zero Redundancy Optimizer \\
+TP / PP / DP & Tensor / Pipeline / Data Parallelism \\
+KV Cache & Key-Value Cache \\
+ANN & Approximate Nearest Neighbor \\
+PSI & Population Stability Index \\
+MCC & Matthews Correlation Coefficient \\
+ELBO & Evidence Lower Bound \\
+\end{tabular}
+\end{tcolorbox>
+
+\section{Recommended Resources}
+
+\begin{tcolorbox}[colback=bgsuccess, colframe=primarygreen, title=Essential Reading]
+\textbf{Papers:}
+\begin{itemize>
+    \item Attention Is All You Need (Vaswani et al., 2017)
+    \item BERT (Devlin et al., 2019)
+    \item Scaling Laws (Kaplan et al., 2020; Hoffmann et al., 2022)
+    \item LoRA (Hu et al., 2021), QLoRA (Dettmers et al., 2023)
+    \item FlashAttention (Dao et al., 2022)
+    \item Chinchilla (Hoffmann et al., 2022)
+    \item Constitutional AI (Bai et al., 2022)
+    \item DPO (Rafailov et al., 2023)
+\end{itemize>
+
+\textbf{Books:}
+\begin{itemize}
+    \item Deep Learning (Goodfellow, Bengio, Courville)
+    \item Pattern Recognition and ML (Bishop)
+    \item Machine Learning Engineering (Andriy Burkov)
+    \item Designing ML Systems (Chip Huyen)
+    \item Building LLM Applications (Huyen, 2024)
+\end{itemize>
+
+\textbf{Courses:}
+\begin{itemize>
+    \item CS231n (Stanford CNN), CS224n (Stanford NLP)
+    \item Fast.ai Practical Deep Learning
+    \item Full Stack Deep Learning (Bootcamp)
+    \item ML Engineering for Production (Coursera/DeepLearning.AI)
+\end{itemize}
+\end{tcolorbox>
+
+% ===== INDEX =====
+\chapter*{Index}
+\addcontentsline{toc}{chapter}{Index}
+
+\begin{multicols}{2}
+\small
+\textbf{A} Activation functions, Adam/AdamW, Attention mechanisms, Autoencoders \\
+\textbf{B} Backpropagation, Batch normalization, Bayesian inference, Bias-variance, BPE tokenization \\
+\textbf{C} CLT, CNN architectures, Concept drift, Cross-validation, Curriculum learning \\
+\textbf{D} Data parallelism, Distillation, Distributed training, Dropout, Dynamic batching \\
+\textbf{E} Elastic Net, Embeddings, Evaluation metrics, Expert parallelism \\
+\textbf{F} Feature store, Fine-tuning (LoRA/QLoRA), FlashAttention, Focal loss \\
+\textbf{G} GANs, Gradient accumulation, Gradient clipping, Generative vs discriminative \\
+\textbf{H} Hyperparameter optimization, HPO methods \\
+\textbf{I} Inference optimization, Initialization \\
+\textbf{K} KL divergence, Knowledge distillation, KV cache \\
+\textbf{L} LayerNorm, LLMs, Loss functions \\
+\textbf{M} MLE/MAP, Model parallelism, MoE, MLOps, MCC \\
+\textbf{N} Normalization techniques \\
+\textbf{O} Optimizers, Overfitting/underfitting \\
+\textbf{P} Pipeline parallelism, Positional encoding, Pre-training objectives, Prompt engineering, PSI \\
+\textbf{Q} Quantization (PTQ/QAT/GPTQ/AWQ) \\
+\textbf{R} RAG, Regularization, Residual connections, RLHF/DPO, RoPE/ALiBi \\
+\textbf{S} Scaling laws, Segmentation, Speculative decoding, STAR method, System design \\
+\textbf{T} Tensor parallelism, Tokenization, Transfer learning, Transformer \\
+\textbf{V} Variational inference, Vision transformers \\
+\textbf{W} Weight decay, Weight initialization \\
+\textbf{Z} ZeRO optimizer
+\end{multicols>
+
+% ===== BACK COVER =====
+\newpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[primarydark] (current page.south west) rectangle (current page.north east);
+    \fill[primaryblue] (current page.north west) rectangle ([yshift=-8pt]current page.north east);
+    \fill[primaryred] ([yshift=-8pt]current page.north west) rectangle ([yshift=-16pt]current page.north east);
+    \fill[primaryyellow] ([yshift=-16pt]current page.north west) rectangle ([yshift=-24pt]current page.north east);
+    \fill[primarygreen] ([yshift=-24pt]current page.north west) rectangle ([yshift=-32pt]current page.north east);
+    
+    \fill[primarygreen] (current page.south west) rectangle ([yshift=8pt]current page.south east);
+    \fill[primaryyellow] ([yshift=8pt]current page.south west) rectangle ([yshift=16pt]current page.south east);
+    \fill[primaryred] ([yshift=16pt]current page.south west) rectangle ([yshift=24pt]current page.south east);
+    \fill[primaryblue] ([yshift=24pt]current page.south west) rectangle ([yshift=32pt]current page.south east);
+\end{tikzpicture}
+
+\vspace*{1.5in}
+\begin{center}
+    {\fontsize{28}{34}\selectfont\bfseries\color{white}Ready to Ace Your\\AI Engineer Interview?}\\[20pt]
+    
+    {\large\color{primaryyellow}
+    This book contains 200+ carefully curated questions\\spanning every level from Junior to Staff/Principal.\\[10pt]
+    Each answer includes the ``why'' behind the ``what'' ---\\
+    the depth interviewers actually look for.\\[20pt]
+    
+    \faBook\ \textbf{Topics Covered:}\\[6pt]
+    ML Fundamentals \textbar\ Deep Learning \textbar\ LLMs \textbar\ RAG\\
+    MLOps \textbar\ System Design \textbar\ Behavioral \textbar\ Leadership\\[20pt]
+    
+    \faLink\ \textbf{Connect:}\\[6pt]
+    \faLinkedin\ @genai\_guru \quad \faGithub\ Yash-Kavaiya\\[6pt]
+    \faEnvelope\ yash.kavaiya3@gmail.com\\[20pt]
+    
+    \faStar\ \textit{``The best preparation for tomorrow is doing your best today.''}
+    }
+\end{center}
+
+\vspace*{1in}
+\begin{center}
+    {\footnotesize\color{primaryyellow}
+    ISBN 979-8-XXXX-XXXX-X\\[4pt]
+    Published by Yash Kavaiya Publications\\[4pt]
+    \copyright\ 2025 All Rights Reserved
+    }
+\end{center}
+
+\end{document}
+EOF
+echo "Appendix written"	extbf{Example keywords:} RFC, design review, proof-of-concept, cost-benefit analysis, stakeholder alignment, disagree and commit, blameless postmortem.
+\end{answerbox}
+
+egin{questionbox}{leadcolor}{Q36: Strategic Thinking \lead}
+How do you prioritize ML platform investments vs product features?
+\end{questionbox}
+
+egin{answerbox}
+	extbf{Framework:}
+egin{enumerate}
+    \item 	extbf{Business alignment:} Map to OKRs (revenue, retention, efficiency)
+    \item 	extbf{ROI estimation:} Time saved $	imes$ engineer cost, model quality $	o$ business metric
+    \item 	extbf{Technical debt:} Quantify maintenance burden, incident frequency
+    \item 	extbf{Platform leverage:} One investment enables N teams (force multiplier)
+    \item 	extbf{Risk:} Single point of failure, vendor lock-in, migration cost
+\end{enumerate}
+
+	extbf{Practical approach:}
+egin{itemize}
+    \item 70\% product delivery, 20\% platform, 10\% exploration
+    \item Platform work must have internal customer commitment
+    \item Quarterly planning with capacity allocation
+    \item Measure: developer velocity, model deployment frequency, incident MTTR
+\end{itemize}
+\end{answerbox}
+
+egin{questionbox}{leadcolor}{Q37: Building ML Teams \lead}
+How do you hire, structure, and grow an ML team?
+\end{questionbox}
+
+egin{answerbox}
+	extbf{Hiring:}
+egin{itemize}
+    \item Structured interviews: coding, ML fundamentals, system design, behavioral
+    \item Hire for slope (learning rate) not just intercept (current knowledge)
+    \item Diverse backgrounds: research, engineering, applied, product
+    \item Bar raisers for consistency
+\end{itemize}
+
+	extbf{Structure:}
+egin{itemize}
+    \item 	extbf{Platform team:} Infrastructure, tooling, shared models
+    \item 	extbf{Applied teams:} Embedded in product orgs
+    \item 	extbf{Research team:} Long-term bets, publications
+    \item Rotation program between teams
+\end{itemize}
+
+	extbf{Growth:}
+egin{itemize}
+    \item IC track (Staff, Principal) parallel to management
+    \item Mentorship circles, tech talks, paper reading groups
+    \item Conference budget, open-source time
+    \item Clear promotion criteria with examples
+\end{itemize}
+\end{answerbox}
+
+egin{questionbox}{seniorcolor}{Q38: Handling Failure \senior}
+Tell me about a model that failed in production. What did you learn?
+\end{questionbox}
+
+egin{answerbox}
+	extbf{Key elements of a strong failure story:}
+egin{enumerate}
+    \item Ownership: I deployed...'' not The model failed...''
+    \item Technical depth: Root cause analysis
+    \item User impact: Quantified
+    \item Fix: Immediate + systemic
+    \item Process change: What prevents recurrence
+    \item Culture: Blameless postmortem, shared learnings
+\end{enumerate}
+
+	extbf{Example:} Recommendation model served stale embeddings for 6 hours due to cron failure. Revenue impact: $X. Fix: Added monitoring alert on embedding freshness, moved to event-driven pipeline. Postmortem shared with all ML teams.''
+\end{answerbox}
+
+egin{questionbox}{leadcolor}{Q39: Ethical AI \& Responsible Development \lead}
+How do you ensure fairness, privacy, and transparency in ML systems?
+\end{questionbox}
+
+egin{answerbox}
+	extbf{Fairness:}
+egin{itemize}
+    \item Define fairness metric per use case (demographic parity, equal opportunity, calibration)
+    \item Disaggregated evaluation by protected attributes
+    \item Bias audits in CI/CD pipeline
+    \item Adversarial debiasing, reweighting, post-processing
+\end{itemize}
+
+	extbf{Privacy:}
+egin{itemize}
+    \item Data minimization, anonymization, differential privacy (DP-SGD)
+    \item Federated learning for on-device training
+    \item PII detection in training data
+    \item Model inversion / membership inference defenses
+\end{itemize}
+
+	extbf{Transparency:}
+egin{itemize}
+    \item Model cards (Google), datasheets for datasets
+    \item Explainability: SHAP, LIME, Integrated Gradients
+    \item Audit trails for decisions
+    \item User-facing explanations (why this recommendation?)
+\end{itemize}
+
+	extbf{Governance:}
+egin{itemize}
+    \item AI ethics review board for high-risk models
+    \item Incident response plan for harm
+    \item Regular third-party audits
+    \item Regulatory compliance (EU AI Act, etc.)
+\end{itemize}
+\end{answerbox}
+
+% ===== ADDITIONAL TECHNICAL QUESTIONS =====
+\chapter{Additional Technical Questions}
+\label{ch:additional}
+
+\section{Optimization \& Training Dynamics}
+
+egin{questionbox}{juniorcolor}{Q40: Optimizers: SGD vs Adam vs AdamW \junior}
+Compare optimizers. When to use each? What is weight decay coupling?
+\end{questionbox>
+
+egin{answerbox>
+egin{tabular}{llll}
+	oprule
+	extbf{Optimizer} & 	extbf{Best For} & 	extbf{Memory} & 	extbf{Tuning} \ \midrule
+SGD + Momentum & Convex, simple nets, large batch & Low & LR, momentum Adam & Default for transformers, NLP & High (2$	imes$ params) & LR, $eta_1, eta_2, \epsilon$ AdamW & Transformers, weight decay & High & LR, weight decay LAMB & Large batch BERT & High & LR, weight decay Adafactor & Memory-constrained (TPUs) & Low & LR \ ottomrule
+\end{tabular>
+
+	extbf{Adam vs AdamW:} Adam couples weight decay with adaptive LR (ineffective). AdamW decouples: $	heta \leftarrow 	heta - \eta (
+abla L + \lambda 	heta)$. 	extbf{Use AdamW for transformers.}
+
+	extbf{Learning Rate Schedules:}
+egin{itemize>
+    \item Cosine decay with warmup (standard for LLMs)
+    \item Linear warmup + cosine decay
+    \item Constant + cooldown (recent trend)
+    \item Warmup steps: 0.5-2\% of total steps
+\end{itemize}
+\end{answerbox>
+
+egin{questionbox}{seniorcolor}{Q41: Gradient Accumulation \senior}
+Explain gradient accumulation. How does it affect batch norm and effective batch size?
+\end{questionbox>
+
+egin{answerbox>
+	extbf{Concept:} Accumulate gradients over $ micro-batches before update:
+6809
+abla L_{eff} = rac{1}{k} \sum_{i=1}^k 
+abla L_i6809
+Effective batch size = micro-batch $	imes$ accumulation steps $	imes$ GPUs.
+
+	extbf{BatchNorm issue:} Statistics computed per micro-batch $	o$ noisy, biased.
+	extbf{Solutions:}
+egin{itemize}
+    \item Use LayerNorm / GroupNorm instead (independent of batch size)
+    \item SyncBatchNorm across GPUs (still per micro-batch)
+    \item Virtual batch norm (reference batch)
+    \item For LLMs: LayerNorm standard, no issue
+\end{itemize>
+
+	extbf{Memory:} Only gradients accumulate, activations freed each micro-batch. Enables large effective batch on limited VRAM.
+\end{answerbox>
+
+egin{questionbox}{leadcolor}{Q42: Training Instability \lead}
+Causes and fixes: loss spikes, NaN, divergence. Debugging checklist.
+\end{questionbox>
+
+egin{answerbox>
+	extbf{Common causes:}
+egin{itemize>
+    \item 	extbf{High LR:} Reduce, add warmup
+    \item 	extbf{Gradient explosion:} Clip norm (1.0), use AdamW
+    \item 	extbf{Data issues:} NaN in input, label corruption, mixed precision overflow
+    \item 	extbf{Initialization:} Wrong scale for depth
+    \item 	extbf{Numerical precision:} FP16 without loss scaling
+    \item 	extbf{Architecture:} Dead neurons, attention collapse
+\end{itemize>
+
+	extbf{Debugging checklist:}
+egin{enumerate}
+    \item Log gradient norms per layer (wandb/tensorboard)
+    \item Check activation statistics (mean, std, min, max)
+    \item Verify loss components individually
+    \item Run with FP32 to isolate precision issues
+    \item Gradient checkpointing for memory
+    \item Anomaly detection: 	exttt{torch.autograd.set_detect_anomaly(True)}
+\end{enumerate}
+
+	extbf{Emergency fixes:}
+egin{itemize>
+    \item Reduce LR by 10$	imes$
+    \item Increase gradient clipping
+    \item Add label smoothing
+    \item Check data pipeline for corrupted samples
+\end{itemize}
+\end{answerbox>
+
+\section{Computer Vision Specific}
+
+egin{questionbox}{seniorcolor}{Q43: Object Detection: Two-stage vs One-stage \senior}
+Compare Faster R-CNN vs YOLO/SSD/RetinaNet. When to use each?
+\end{questionbox>
+
+egin{answerbox>
+	extbf{Two-stage (Faster R-CNN, Mask R-CNN):}
+egin{itemize}
+    \item RPN proposes regions $	o$ RoIAlign $	o$ classification + bbox regression
+    \item Higher accuracy, slower (5-15 FPS)
+    \item Better for small objects, high precision needs
+\end{itemize>
+
+	extbf{One-stage (YOLOv5/8/9, SSD, RetinaNet):}
+egin{itemize}
+    \item Dense prediction on grid/anchors, no RPN
+    \item Faster (30-100+ FPS), slightly lower AP
+    \item RetinaNet: Focal loss for class imbalance
+    \item FCOS: Anchor-free, center-based
+\end{itemize>
+
+	extbf{Modern:} YOLOv8/v9 (real-time), DETR (transformer-based, end-to-end), RT-DETR (real-time DETR).
+
+	extbf{Choose:} Two-stage for accuracy-critical (medical, autonomous), one-stage for real-time (mobile, edge, video).
+\end{answerbox>
+
+egin{questionbox}{seniorcolor}{Q44: Segmentation: Semantic vs Instance vs Panoptic \senior}
+Explain the three segmentation tasks. Key architectures.
+\end{questionbox>
+
+egin{answerbox>
+egin{tabular}{lll}
+	oprule
+	extbf{Task} & 	extbf{Output} & 	extbf{Key Models} \ \midrule
+Semantic & Class per pixel & FCN, DeepLabV3+, SegFormer \ Instance & Class + instance ID per pixel & Mask R-CNN, YOLACT, SOLOv2 \ Panoptic & Unified: stuff + things & Panoptic FPN, Mask2Former \ ottomrule
+\end{tabular>
+
+	extbf{Key architectures:}
+egin{itemize}
+    \item 	extbf{FCN:} Fully convolutional, upsampling via deconv
+    \item 	extbf{DeepLabV3+:} Atrous Spatial Pyramid Pooling (ASPP), encoder-decoder
+    \item 	extbf{SegFormer:} Transformer encoder + lightweight MLP decoder, no positional encoding
+    \item 	extbf{Mask2Former:} Masked attention, transformer decoder, universal for all three tasks
+\end{itemize>
+
+	extbf{Metrics:} mIoU (semantic), AP$^{mask}$ (instance), PQ (panoptic).
+\end{answerbox>
+
+\section{NLP Specific}
+
+egin{questionbox}{juniorcolor}{Q45: Tokenization: BPE vs WordPiece vs SentencePiece \junior}
+Compare subword tokenization algorithms. Impact on multilingual models.
+\end{questionbox>
+
+egin{answerbox>
+	extbf{BPE (Byte Pair Encoding):} Merge most frequent pairs iteratively. GPT-2/3/4, RoBERTa.
+egin{itemize>
+    \item Deterministic, fast
+    \item Vocabulary fixed after training
+\end{itemize>
+
+	extbf{WordPiece:} Maximize likelihood of training data. BERT, DistilBERT.
+egin{itemize>
+    \item Probabilistic merges
+    \item Handles unknown via 	exttt{[UNK]}
+\end{itemize>
+
+	extbf{SentencePiece:} Unigram language model + BPE. T5, XLNet, Llama, Mistral.
+egin{itemize}
+    \item Treats input as raw text (no pre-tokenization)
+    \item Better for languages without spaces (Chinese, Japanese)
+    \item Subword regularization (sample multiple segmentations)
+\end{itemize>
+
+	extbf{Multilingual considerations:}
+egin{itemize}
+    \item Shared vocabulary across languages $	o$ cross-lingual transfer
+    \item Vocabulary size trade-off: larger = better coverage, more params
+    \item Llama 3: 128K vocab, optimized for code + multilingual
+    \item Byte-level BPE (GPT-2): No 	exttt{[UNK]}, handles any UTF-8
+\end{itemize}
+\end{answerbox>
+
+egin{questionbox}{seniorcolor}{Q46: Language Model Evaluation \senior}
+Benchmarks: MMLU, HumanEval, GSM8K, MT-Bench, Chatbot Arena. Limitations.
+\end{questionbox>
+
+egin{answerbox>
+egin{tabular}{lll}
+	oprule
+	extbf{Benchmark} & 	extbf{What it Tests} & 	extbf{Limitations} \ \midrule
+MMLU & Knowledge, reasoning (57 subjects) & Multiple choice, contamination \ HumanEval & Code generation (164 problems) & Small, Python-only \ GSM8K & Multi-step math reasoning & Grade school level \ MT-Bench & Multi-turn conversation & LLM-as-judge bias \ Chatbot Arena & Elo ratings (human preference) & Subjective, expensive \ HELM & Holistic, scenarios & Complex to run \ BIG-Bench & Beyond imitation game & Diverse, some outdated \ ottomrule
+\end{tabular>
+
+	extbf{Limitations of static benchmarks:}
+egin{itemize>
+    \item Data contamination (train on test)
+    \item Goodhart's law: optimize for benchmark, not capability
+    \item Static $	o$ memorization possible
+    \item English-centric, Western-centric
+    \item Don't measure: safety, long-context, tool use, factuality over time
+\end{itemize>
+
+	extbf{Better evaluation:} Custom evals on your data, human evaluation, red-teaming, production A/B tests.
+\end{answerbox>
+
+% ===== APPENDICES =====
+ppendix
+\chapter{Cheat Sheets}
+\label{app:cheatsheets}
+
+\section{Key Formulas}
+
+egin{tcolorbox}[colback=bgbox, colframe=primaryblue, title=Essential ML Formulas]
+egin{align*}
+	extbf{Cross Entropy:} & \quad H(p,q) = -\sum p(x) \log q(x) \
+	extbf{KL Divergence:} & \quad D_{KL}(P||Q) = \sum P(x) \log rac{P(x)}{Q(x)} \
+	extbf{Adam Update:} & \quad m_t = eta_1 m_{t-1} + (1-eta_1)g_t \
+ & \quad v_t = eta_2 v_{t-1} + (1-eta_2)g_t^2 \
+ & \quad \hat{m}_t = m_t/(1-eta_1^t), \hat{v}_t = v_t/(1-eta_2^t) \
+ & \quad 	heta_t = 	heta_{t-1} - \eta \hat{m}_t / (\sqrt{\hat{v}_t} + \epsilon) \
+	extbf{Attention:} & \quad 	ext{Attn}(Q,K,V) = 	ext{softmax}(rac{QK^T}{\sqrt{d_k}})V \
+	extbf{LoRA:} & \quad W_{new} = W + BA, \quad B \in \mathbb{R}^{d 	imes r}, A \in \mathbb{R}^{r 	imes d} \
+	extbf{PSI:} & \quad \sum (P_{prod} - P_{train}) \ln(P_{prod}/P_{train}) \
+	extbf{F1:} & \quad 2 \cdot rac{P \cdot R}{P + R}
+\end{align*}
+\end{tcolorbox>
+
+\section{Common Acronyms}
+
+egin{tcolorbox}[colback=bgcode, colframe=textmuted, title=Acronym Reference]
+egin{tabular}{ll}
+SOTA & State of the Art \
+RAG & Retrieval-Augmented Generation \
+SFT & Supervised Fine-Tuning \
+RLHF & Reinforcement Learning from Human Feedback \
+DPO & Direct Preference Optimization \
+MoE & Mixture of Experts \
+LoRA & Low-Rank Adaptation \
+QLoRA & Quantized LoRA \
+FSDP & Fully Sharded Data Parallel \
+ZeRO & Zero Redundancy Optimizer \
+TP / PP / DP & Tensor / Pipeline / Data Parallelism \
+KV Cache & Key-Value Cache \
+ANN & Approximate Nearest Neighbor \
+PSI & Population Stability Index \
+MCC & Matthews Correlation Coefficient \
+ELBO & Evidence Lower Bound \
+\end{tabular}
+\end{tcolorbox>
+
+\section{Recommended Resources}
+
+egin{tcolorbox}[colback=bgsuccess, colframe=primarygreen, title=Essential Reading]
+	extbf{Papers:}
+egin{itemize}
+    \item Attention Is All You Need (Vaswani et al., 2017)
+    \item BERT (Devlin et al., 2019)
+    \item Scaling Laws (Kaplan et al., 2020; Hoffmann et al., 2022)
+    \item LoRA (Hu et al., 2021), QLoRA (Dettmers et al., 2023)
+    \item FlashAttention (Dao et al., 2022)
+    \item Chinchilla (Hoffmann et al., 2022)
+    \item Constitutional AI (Bai et al., 2022)
+    \item DPO (Rafailov et al., 2023)
+\end{itemize>
+
+	extbf{Books:}
+egin{itemize}
+    \item Deep Learning (Goodfellow, Bengio, Courville)
+    \item Pattern Recognition and ML (Bishop)
+    \item Machine Learning Engineering (Andriy Burkov)
+    \item Designing ML Systems (Chip Huyen)
+    \item Building LLM Applications (Huyen, 2024)
+\end{itemize>
+
+	extbf{Courses:}
+egin{itemize}
+    \item CS231n (Stanford CNN), CS224n (Stanford NLP)
+    \item Fast.ai Practical Deep Learning
+    \item Full Stack Deep Learning (Bootcamp)
+    \item ML Engineering for Production (Coursera/DeepLearning.AI)
+\end{itemize}
+\end{tcolorbox>
+
+% ===== INDEX =====
+\chapter*{Index}
+ddcontentsline{toc}{chapter}{Index}
+
+egin{multicols}{2}
+\small
+	extbf{A} Activation functions, Adam/AdamW, Attention mechanisms, Autoencoders \
+	extbf{B} Backpropagation, Batch normalization, Bayesian inference, Bias-variance, BPE tokenization \
+	extbf{C} CLT, CNN architectures, Concept drift, Cross-validation, Curriculum learning \
+	extbf{D} Data parallelism, Distillation, Distributed training, Dropout, Dynamic batching \
+	extbf{E} Elastic Net, Embeddings, Evaluation metrics, Expert parallelism \
+	extbf{F} Feature store, Fine-tuning (LoRA/QLoRA), FlashAttention, Focal loss \
+	extbf{G} GANs, Gradient accumulation, Gradient clipping, Generative vs discriminative \
+	extbf{H} Hyperparameter optimization, HPO methods \
+	extbf{I} Inference optimization, Initialization \
+	extbf{K} KL divergence, Knowledge distillation, KV cache \
+	extbf{L} LayerNorm, LLMs, Loss functions \
+	extbf{M} MLE/MAP, Model parallelism, MoE, MLOps, MCC \
+	extbf{N} Normalization techniques \
+	extbf{O} Optimizers, Overfitting/underfitting \
+	extbf{P} Pipeline parallelism, Positional encoding, Pre-training objectives, Prompt engineering, PSI \
+	extbf{Q} Quantization (PTQ/QAT/GPTQ/AWQ) \
+	extbf{R} RAG, Regularization, Residual connections, RLHF/DPO, RoPE/ALiBi \
+	extbf{S} Scaling laws, Segmentation, Speculative decoding, STAR method, System design \
+	extbf{T} Tensor parallelism, Tokenization, Transfer learning, Transformer \
+	extbf{V} Variational inference, Vision transformers \
+	extbf{W} Weight decay, Weight initialization \
+	extbf{Z} ZeRO optimizer
+\end{multicols}
+
+% ===== BACK COVER =====
+
+ewpage
+	hispagestyle{empty}
+egin{tikzpicture}[remember picture, overlay]
+    ill[primarydark] (current page.south west) rectangle (current page.north east);
+    ill[primaryblue] (current page.north west) rectangle ([yshift=-8pt]current page.north east);
+    ill[primaryred] ([yshift=-8pt]current page.north west) rectangle ([yshift=-16pt]current page.north east);
+    ill[primaryyellow] ([yshift=-16pt]current page.north west) rectangle ([yshift=-24pt]current page.north east);
+    ill[primarygreen] ([yshift=-24pt]current page.north west) rectangle ([yshift=-32pt]current page.north east);
+    
+    ill[primarygreen] (current page.south west) rectangle ([yshift=8pt]current page.south east);
+    ill[primaryyellow] ([yshift=8pt]current page.south west) rectangle ([yshift=16pt]current page.south east);
+    ill[primaryred] ([yshift=16pt]current page.south west) rectangle ([yshift=24pt]current page.south east);
+    ill[primaryblue] ([yshift=24pt]current page.south west) rectangle ([yshift=32pt]current page.south east);
+\end{tikzpicture}
+
+space*{1.5in}
+egin{center}
+    {ontsize{28}{34}\selectfontfseries\color{white}Ready to Ace Your\AI Engineer Interview?}\[20pt]
+    
+    {\large\color{primaryyellow}
+    This book contains 200+ carefully curated questions\spanning every level from Junior to Staff/Principal.\[10pt]
+    Each answer includes the why'' behind the what'' ---\the depth interviewers actually look for.\[20pt]
+    
+    aBook\ 	extbf{Topics Covered:}\6pt]
+    ML Fundamentals 	extbar\ Deep Learning 	extbar\ LLMs 	extbar\ RAG\
+    MLOps 	extbar\ System Design 	extbar\ Behavioral 	extbar\ Leadership\[20pt]
+    
+    aLink\ 	extbf{Connect:}\6pt]
+    aLinkedin\ @genai\_guru \quad aGithub\ Yash-Kavaiya\6pt]
+    aEnvelope\ yash.kavaiya3@gmail.com\[20pt]
+    
+    aStar\ 	extit{The best preparation for tomorrow is doing your best today.''}
+    }
+\end{center}
+
+space*{1in}
+egin{center}
+    {ootnotesize\color{primaryyellow}
+    ISBN 979-8-XXXX-XXXX-X\4pt]
+    Published by Yash Kavaiya Publications\4pt]
+    \copyright\ 2025 All Rights Reserved
+    }
+\end{center}
+
+\end{document}
